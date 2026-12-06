@@ -50,7 +50,7 @@ export async function onRequest({ request, env, params }) {
           return salah('Kod demo tidak sah.', 401);
         }
         // satu akaun demo bagi setiap peranan (dicipta sekali)
-        const emel = 'demo-' + peranan.toLowerCase() + '@demo.prisma2035';
+        const emel = 'demo-' + peranan.toLowerCase() + '@demo.halatuju2035';
         let p = await D.prepare('SELECT * FROM pengguna WHERE emel = ?').bind(emel).first();
         if (!p) {
           await D.prepare(`INSERT INTO pengguna (id, emel, nama, peranan, bahagian, dijemput_oleh, dicipta) VALUES (?, ?, ?, ?, '', 'kod demo', ?)`).bind(crypto.randomUUID(), emel, PERANAN[peranan] + ' (demo)', peranan, kini).run();

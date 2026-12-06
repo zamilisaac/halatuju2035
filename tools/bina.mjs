@@ -6,7 +6,7 @@ const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
 const K = JSON.parse(rd('data/kemajuan.json'));   // nilai terkini KPI (kosong sehingga data Kad Skor disahkan)
-const V = '20261206e';   // versi cache CSS/JS
+const V = '20261206f';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -24,7 +24,7 @@ const TERAS = {
 
 /* ---------------- susun atur kongsi ---------------- */
 const MENU = [['./', 'Utama', 'utama'], ['hala-tuju', 'Hala tuju', 'hala-tuju'], ['teras', 'Teras', 'teras'], ['negeri', 'Negeri', 'negeri'], ['laporan', 'Laporan', 'laporan'], ['media', 'Pusat media', 'media']];
-const brand = `<a class="mark brand" href="./" aria-label="PRISMA 2035, laman utama"><img src="assets/img/mpc-logo-putih.png" width="1342" height="558" alt="Perbadanan Produktiviti Malaysia"><span class="bt"><b>PRISMA 2035</b><span>Pelan Hala Tuju Produktiviti Negara</span></span></a>`;
+const brand = `<a class="mark brand" href="./" aria-label="Hala Tuju 2035, laman utama"><img src="assets/img/mpc-logo-putih.png" width="1342" height="558" alt="Perbadanan Produktiviti Malaysia"><span class="bt"><b>Hala Tuju 2035</b><span>Pelan Hala Tuju Produktiviti Negara</span></span></a>`;
 const header = (aktif, atas) => `<a class="skip" href="#isi">Langkau ke kandungan</a>
 <header class="nav${atas ? '' : ' solid'}"><div class="in">
   ${brand}
@@ -47,7 +47,7 @@ const footer = `<footer class="foot"><div class="in">
   <ul><li><a href="hala-tuju">Gambaran keseluruhan</a></li><li><a href="hala-tuju#sasaran">Sasaran strategik</a></li><li><a href="pelaksanaan">Pelan pelaksanaan</a></li><li><a href="pelaksanaan#tadbir-urus">Tadbir urus</a></li></ul>
   <ul><li><a href="teras-1">Teras 1</a></li><li><a href="teras-2">Teras 2</a></li><li><a href="teras-3">Teras 3</a></li><li><a href="negeri">Negeri</a></li></ul>
   <ul><li><a href="media">Berita dan artikel</a></li><li><a href="laporan">Laporan dan penerbitan</a></li><li><a href="hubungi">Hubungi kami</a></li><li><a href="privasi">Dasar privasi</a></li><li><a href="log-masuk">Ruang kerja pegawai</a></li></ul>
-  <p class="legal">Sumber data: DOSM; Laporan Interim JK Pemandu, 16 Okt 2026; pangkalan data PRISMA. Gambar pasar, orang ramai dan George Town dibekalkan oleh pemilik laman. Gambar lain (Wikimedia Commons): <a href="https://commons.wikimedia.org/w/index.php?curid=202179810">Chareinity</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=82713328">Lah sadzik</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=139434617">HundenvonPenang</a> CC BY-SA 4.0. © 2026 Perbadanan Produktiviti Malaysia.</p>
+  <p class="legal">Sumber data: DOSM; Laporan Interim JK Pemandu, 16 Okt 2026; pangkalan data pemantauan. Gambar pasar, orang ramai dan George Town dibekalkan oleh pemilik laman. Gambar lain (Wikimedia Commons): <a href="https://commons.wikimedia.org/w/index.php?curid=202179810">Chareinity</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=82713328">Lah sadzik</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=139434617">HundenvonPenang</a> CC BY-SA 4.0. © 2026 Perbadanan Produktiviti Malaysia.</p>
 </div></footer>`;
 const GSAP = `<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>`;
@@ -64,7 +64,7 @@ const page = ({ fail, tajuk, desc, aktif, isi, js = [], gsap = true, atas = fals
 <meta name="theme-color" content="#22252b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=${V}">
+<link rel="stylesheet" href="css/site.css?v=${V}">${kelas === 'gate' ? '\n<style>@view-transition { navigation: none; }</style>' : ''}
 </head>
 <body${kelas ? ` class="${kelas}"` : ''}>
 ${header(aktif, atas)}
@@ -122,11 +122,11 @@ function carta({ penuh = false } = {}) {
 
 /* ---------------- 1. Utama ---------------- */
 const utama = rd('src/utama.html').replace('{{CARTA}}', carta()).replace('{{BAWAH}}', String(d.negeri.filter(n => n.lp < d.purataNasional).length));
-page({ fail: 'index.html', tajuk: 'Hala Tuju Produktiviti Negara 2035 | PRISMA', desc: 'Portal awam Pelan Hala Tuju Produktiviti Negara 2035: sasaran, teras, kemajuan negeri dan garis masa pelaksanaan.', aktif: 'utama', atas: true, isi: utama, js: ['peta', 'utama'] });
+page({ fail: 'index.html', tajuk: 'Hala Tuju Produktiviti Negara 2035 | Hala Tuju 2035', desc: 'Portal awam Pelan Hala Tuju Produktiviti Negara 2035: sasaran, teras, kemajuan negeri dan garis masa pelaksanaan.', aktif: 'utama', atas: true, isi: utama, js: ['peta', 'utama'] });
 
 /* ---------------- 2. Hala tuju ---------------- */
 const nAgenda = d.teras.reduce((a, t) => a + t.agenda.length, 0);
-page({ fail: 'hala-tuju.html', tajuk: 'Hala tuju 2035 | PRISMA 2035', desc: 'Aspirasi, matlamat, sasaran dan kerangka Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'hala-tuju', isi: `
+page({ fail: 'hala-tuju.html', tajuk: 'Hala tuju 2035 | Hala Tuju 2035', desc: 'Aspirasi, matlamat, sasaran dan kerangka Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'hala-tuju', isi: `
 ${banner({ img: IMG.kl, alt: 'Kuala Lumpur pada waktu malam', crumbs: [[null, 'Hala tuju']], tajuk: 'Hala tuju 2035', lead: 'Satu aspirasi, dua matlamat dan tiga teras untuk membawa produktiviti Malaysia setanding negara maju.' })}
 <section class="sec"><div class="in aspir">
   <p class="eyebrow">Aspirasi</p>
@@ -157,7 +157,7 @@ ${sec('penanda-aras', 'Pengajaran antarabangsa', `<div class="ctl" role="group" 
 
 /* ---------------- 3. Teras ---------------- */
 const tabsTeras = n => `<nav class="tabs" aria-label="Tiga teras">${d.teras.map(t => `<a href="teras-${TERAS[t.id].n}"${TERAS[t.id].n === n ? ' aria-current="page"' : ''}>Teras ${TERAS[t.id].n}<span>: ${esc(TERAS[t.id].pendek)}</span></a>`).join('')}</nav>`;
-page({ fail: 'teras.html', tajuk: 'Teras | PRISMA 2035', desc: 'Tiga teras dan lima belas agenda strategik Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'teras', isi: `
+page({ fail: 'teras.html', tajuk: 'Teras | Hala Tuju 2035', desc: 'Tiga teras dan lima belas agenda strategik Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'teras', isi: `
 ${banner({ img: IMG.pasar, alt: 'Peniaga di pasar malam', crumbs: [[null, 'Teras']], tajuk: 'Tiga teras hala tuju', lead: `${nAgenda} agenda strategik, setiap satu dengan KPI output dan KPI hasil.` })}
 ${sec('', '', `<div class="cards">${d.teras.map(t => { const x = TERAS[t.id]; return `<a class="card tilt" href="teras-${x.n}"><img src="assets/img/${x.img}" alt="${esc(x.alt)}"${x.pos ? ` style="object-position:${x.pos}"` : ''}><span class="go" aria-hidden="true">&#8594;</span><div class="t"><small>Teras ${x.n} · ${t.agenda.length} agenda</small><h3>${esc(x.pendek)}</h3></div></a>`; }).join('')}</div>`)}
 ${sec('', 'Semua agenda', `<div class="tcols">${d.teras.map(t => `<div><h3><a href="teras-${TERAS[t.id].n}">Teras ${TERAS[t.id].n}</a></h3><p>${esc(t.nama)}</p><ol>${t.agenda.map(a => `<li><a href="teras-${TERAS[t.id].n}#agenda-${a.kod}"><span>${a.kod}</span>${esc(a.nama)}</a></li>`).join('')}</ol></div>`).join('')}</div>`, { alt: true })}
@@ -165,7 +165,7 @@ ${sec('', 'Semua agenda', `<div class="tcols">${d.teras.map(t => `<div><h3><a hr
 d.teras.forEach(t => {
   const x = TERAS[t.id], projek = a => d.projekMPC.filter(p => p.agenda === a.kod || (p.agendas2 || []).includes(a.kod));
   const lain = d.teras.filter(o => o.id !== t.id);
-  page({ fail: `teras-${x.n}.html`, tajuk: `Teras ${x.n}: ${x.pendek} | PRISMA 2035`, desc: `Agenda, KPI dan projek bagi Teras ${x.n}: ${t.nama}.`, aktif: 'teras', isi: `
+  page({ fail: `teras-${x.n}.html`, tajuk: `Teras ${x.n}: ${x.pendek} | Hala Tuju 2035`, desc: `Agenda, KPI dan projek bagi Teras ${x.n}: ${t.nama}.`, aktif: 'teras', isi: `
 ${banner({ img: x.img, pos: x.pos, alt: x.alt, crumbs: [['teras', 'Teras'], [null, `Teras ${x.n}`]], tajuk: esc(t.nama), lead: esc(x.ringkas), tabs: tabsTeras(x.n) })}
 <section class="sec"><div class="in">
   <div class="for">${x.untuk.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
@@ -178,7 +178,7 @@ ${sec('agenda', `${t.agenda.length} agenda`, `<div class="agenda">${t.agenda.map
       ${pj.length ? `<div class="pj"><small>Projek RMK13 MPC</small>${pj.map(p => `<p><b>${esc(p.id)}</b> ${esc(p.name)}<span>Sasaran 5 tahun: ${num(p.target)} ${esc(p.unit)}${p.agenda === a.kod ? '' : ' · agenda sokongan'}</span></p>`).join('')}</div>` : ''}
     </div>
   </details>`; }).join('\n  ')}</div>
-  <p class="note">KPI dan sasaran cadangan daripada pustaka KPI PRISMA. Nilai terkini dipaparkan selepas data Kad Skor disahkan.</p>`, { alt: true, sp: 'Klik agenda untuk KPI dan projek yang berkaitan.' })}
+  <p class="note">KPI dan sasaran cadangan daripada pustaka KPI kajian. Nilai terkini dipaparkan selepas data Kad Skor disahkan.</p>`, { alt: true, sp: 'Klik agenda untuk KPI dan projek yang berkaitan.' })}
 <section class="sec-s"><div class="in"><div class="next">${lain.map(o => `<a href="teras-${TERAS[o.id].n}"><small>Teras ${TERAS[o.id].n}</small><h3>${esc(TERAS[o.id].pendek)} &#8594;</h3></a>`).join('')}</div></div></section>
 ` });
 });
@@ -187,7 +187,7 @@ ${sec('agenda', `${t.agenda.length} agenda`, `<div class="agenda">${t.agenda.map
 const NG = [...d.negeri].sort((a, b) => b.lp - a.lp), maxLp = NG[0].lp, minLp = 55000;
 const w = v => ((v - minLp) / (maxLp - minLp) * 100).toFixed(1) + '%';
 const bawah = NG.filter(s => s.lp < d.purataNasional).length;
-page({ fail: 'negeri.html', tajuk: 'Negeri | PRISMA 2035', desc: 'Produktiviti buruh, kluster dan arah intervensi bagi 14 negeri.', aktif: 'negeri', js: ['peta'], isi: `
+page({ fail: 'negeri.html', tajuk: 'Negeri | Hala Tuju 2035', desc: 'Produktiviti buruh, kluster dan arah intervensi bagi 14 negeri.', aktif: 'negeri', js: ['peta'], isi: `
 ${banner({ img: IMG.warisan, alt: 'Jalan warisan di George Town, Pulau Pinang', crumbs: [[null, 'Negeri']], tajuk: 'Produktiviti mengikut negeri', lead: `${bawah} daripada ${NG.length} negeri di bawah purata nasional ${rm(d.purataNasional)} setiap pekerja.` })}
 ${sec('kluster', 'Tiga kluster negeri', `<div class="klus">${Object.entries(d.kluster).map(([k, c]) => `<div class="k${k}"><small>Kluster ${k}</small><h3>${esc(c.nama)}</h3><p>${esc(c.arah)}</p><ul>${d.negeri.filter(s => s.kluster == k).map(s => `<li>${esc(s.nama)}</li>`).join('')}</ul></div>`).join('')}</div>`, { sp: 'Negeri dikumpulkan mengikut kedudukan dan struktur ekonomi. Setiap kluster mempunyai arah intervensi tersendiri.' })}
 ${sec('peta', 'Peta produktiviti', `<div class="ctl" role="group" aria-label="Warna peta"><button type="button" aria-pressed="true" data-m="lp">Produktiviti</button><button type="button" aria-pressed="false" data-m="kluster">Kluster</button><button type="button" aria-pressed="false" data-m="cagr">Pertumbuhan</button></div>
@@ -201,7 +201,7 @@ ${sec('data', 'Data negeri', `<div class="ctl" role="group" aria-label="Tapis kl
 ` });
 
 /* ---------------- 5. Pelaksanaan ---------------- */
-page({ fail: 'pelaksanaan.html', tajuk: 'Pelaksanaan | PRISMA 2035', desc: 'Fasa pelaksanaan, tadbir urus tiga peringkat, kriteria pemilihan program dan pengurusan risiko.', aktif: 'hala-tuju', isi: `
+page({ fail: 'pelaksanaan.html', tajuk: 'Pelaksanaan | Hala Tuju 2035', desc: 'Fasa pelaksanaan, tadbir urus tiga peringkat, kriteria pemilihan program dan pengurusan risiko.', aktif: 'hala-tuju', isi: `
 ${banner({ img: IMG.fiz, alt: 'Zon Perindustrian Bebas Bayan Lepas', crumbs: [['hala-tuju', 'Hala tuju'], [null, 'Pelaksanaan']], tajuk: 'Pelaksanaan dan tadbir urus', lead: 'Tiga fasa hingga 2035, dipandu oleh tadbir urus nasional, sektoral dan negeri.' })}
 ${sec('fasa', 'Tiga fasa', `<div class="tl">
     <span class="prog" aria-hidden="true"></span>
@@ -217,7 +217,7 @@ ${sec('risiko', 'Risiko dan mitigasi', `<table class="kpi"><thead><tr><th scope=
 /* ---------------- 6. Laporan (senarai) ---------------- */
 const dlBtn = r => r.pdf ? `<a class="btn red" href="${esc(r.pdf)}" download>${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>'}Muat turun laporan penuh${r.saiz ? ` <small>PDF, ${esc(r.saiz)}</small>` : ''}</a>`
   : `<span class="btn off" aria-disabled="true">Laporan penuh akan tersedia</span>`;
-page({ fail: 'laporan.html', tajuk: 'Laporan | PRISMA 2035', desc: 'Baca laporan interaktif dan muat turun laporan penuh Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'laporan', isi: `
+page({ fail: 'laporan.html', tajuk: 'Laporan | Hala Tuju 2035', desc: 'Baca laporan interaktif dan muat turun laporan penuh Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'laporan', isi: `
 ${banner({ crumbs: [[null, 'Laporan']], tajuk: 'Laporan dan penerbitan', lead: 'Baca laporan secara interaktif di laman ini. Laporan penuh boleh dimuat turun sebaik sahaja diterbitkan.' })}
 <section class="sec"><div class="in"><div class="reps">
 ${L.laporan.map(r => `  <article class="rep${r.interaktif ? ' on' : ''}">
@@ -265,7 +265,7 @@ const bab = [
   ['risiko', 'Risiko dan pengajaran antarabangsa', `<div class="tw"><table class="kpi"><caption>Jadual 6.1 Risiko utama dan mitigasi</caption><thead><tr><th scope="col">Risiko</th><th scope="col">Mitigasi</th></tr></thead><tbody>${d.risiko.map(r => `<tr><td>${esc(r.risiko)}</td><td data-th="Mitigasi">${esc(r.mitigasi)}</td></tr>`).join('')}</tbody></table></div>
     <h3>Amalan antarabangsa</h3><ul class="pts">${d.penandaAras.map(b => `<li><b>${esc(b.amalan)}</b> (${esc(b.negara)}), ${b.keutamaan === 'Quick win' ? 'hasil segera' : 'keutamaan tinggi'}.</li>`).join('')}</ul>`]
 ];
-page({ fail: 'laporan-interim.html', tajuk: `${RI.tajuk} | PRISMA 2035`, desc: 'Baca Laporan Interim Kajian Kerangka Produktiviti Negara secara interaktif.', aktif: 'laporan', gsap: false, js: ['laporan'], kelas: 'reader', isi: `
+page({ fail: 'laporan-interim.html', tajuk: `${RI.tajuk} | Hala Tuju 2035`, desc: 'Baca Laporan Interim Kajian Kerangka Produktiviti Negara secara interaktif.', aktif: 'laporan', gsap: false, js: ['laporan'], kelas: 'reader', isi: `
 ${banner({ crumbs: [['laporan', 'Laporan'], [null, 'Laporan interaktif']], tajuk: esc(RI.tajuk), lead: `${esc(RI.jenis)} · ${esc(RI.tarikh)} · ${bab.length} bab` })}
 <div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
 <section class="rd"><div class="in rgrid">
@@ -283,13 +283,13 @@ ${bab.map(([id, t, h], i) => `    <section class="bab" id="bab-${id}" aria-label
       ${h}
       <nav class="bnav" aria-label="Bab lain">${i ? `<a href="#bab-${bab[i - 1][0]}">&#8592; ${bab[i - 1][1]}</a>` : '<span></span>'}${i < bab.length - 1 ? `<a href="#bab-${bab[i + 1][0]}">${bab[i + 1][1]} &#8594;</a>` : ''}</nav>
     </section>`).join('\n')}
-    <p class="note">Versi interaktif ini disusun daripada pangkalan data PRISMA berdasarkan Laporan Interim JK Pemandu (16 Okt 2026). Jika terdapat perbezaan, laporan penuh yang diterbitkan diguna pakai.</p>
+    <p class="note">Versi interaktif ini disusun daripada pangkalan data pemantauan berdasarkan Laporan Interim JK Pemandu (16 Okt 2026). Jika terdapat perbezaan, laporan penuh yang diterbitkan diguna pakai.</p>
   </article>
 </div></section>
 ` });
 
 /* ---------------- 8. Pusat media ---------------- */
-page({ fail: 'media.html', tajuk: 'Pusat media | PRISMA 2035', desc: 'Berita, kenyataan dan penerbitan berkaitan Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'media', isi: `
+page({ fail: 'media.html', tajuk: 'Pusat media | Hala Tuju 2035', desc: 'Berita, kenyataan dan penerbitan berkaitan Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'media', isi: `
 ${banner({ img: IMG.rakyat, alt: 'Orang ramai di Kuala Lumpur', crumbs: [[null, 'Pusat media']], tajuk: 'Pusat media', lead: 'Berita, kenyataan media dan penerbitan terkini.' })}
 <section class="sec"><div class="in"><div class="news">
 ${L.berita.map((b, i) => `  <article class="nw${i === 0 ? ' lead' : ''}">${b.gambar ? `<img src="assets/img/${b.gambar}" alt="">` : ''}<div><p class="meta">${esc(b.jenis)} · ${esc(b.tarikh)}${b.contoh ? ' · <em>Contoh</em>' : ''}</p><h2>${b.pautan ? `<a href="${esc(b.pautan)}">${esc(b.tajuk)}</a>` : esc(b.tajuk)}</h2><p>${esc(b.ringkasan)}</p></div></article>`).join('\n')}
@@ -297,13 +297,13 @@ ${L.berita.map((b, i) => `  <article class="nw${i === 0 ? ' lead' : ''}">${b.gam
 <p class="note">Berita bertanda "Contoh" ialah kandungan sementara dan akan diganti oleh Sekretariat.</p></div></section>
 ` });
 
-/* ---------------- 9. Log masuk (replika PRISMA) ---------------- */
+/* ---------------- 9. Log masuk (replika Hala Tuju 2035) ---------------- */
 const MS = '<svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>';
-page({ fail: 'log-masuk.html', tajuk: 'Log masuk | PRISMA 2035', desc: 'Log masuk ke ruang kerja PRISMA 2035 untuk pegawai yang diberi akses.', aktif: 'log-masuk', gsap: false, js: ['log-masuk'], kelas: 'gate', tanpaKaki: true, isi: `
+page({ fail: 'log-masuk.html', tajuk: 'Log masuk | Hala Tuju 2035', desc: 'Log masuk ke ruang kerja Hala Tuju 2035 untuk pegawai yang diberi akses.', aktif: 'log-masuk', gsap: false, js: ['log-masuk'], kelas: 'gate', tanpaKaki: true, isi: `
 <section class="auth-gate">
   <div class="auth-card" id="auth" aria-labelledby="auth-t">
     <img src="assets/img/mpc-logo.png" alt="Perbadanan Produktiviti Malaysia" class="auth-logo" width="1342" height="558">
-    <h1 id="auth-t">Log masuk ke PRISMA 2035</h1>
+    <h1 id="auth-t">Log masuk ke ruang kerja</h1>
     <p>Masukkan kod demo, kemudian pilih peranan yang ingin dicuba.</p>
     <form id="demof" class="auth-form" novalidate>
       <label for="koddemo">Kod demo</label>
@@ -329,29 +329,24 @@ page({ fail: 'log-masuk.html', tajuk: 'Log masuk | PRISMA 2035', desc: 'Log masu
       <p class="msg" id="msg2" role="alert"></p>
     </form></details>
     <div class="demo" id="demo" hidden></div>
-    <p class="auth-f">PRISMA 2035 · Pelan Hala Tuju Produktiviti Negara</p>
+    <p class="auth-f">Hala Tuju 2035 · Pelan Hala Tuju Produktiviti Negara</p>
   </div>
 </section>
 ` });
 
-/* ---------------- 10. Ruang kerja ---------------- */
-page({ fail: 'ruang-kerja.html', tajuk: 'Ruang kerja | PRISMA 2035', desc: 'Ruang kerja pegawai PRISMA 2035.', aktif: '', gsap: false, js: ['ruang-kerja'], kelas: 'app', tanpaKaki: true, isi: `
-<div class="rk" id="rk"><p class="loading">Memuatkan ruang kerja&#8230;</p></div>
-` });
-
 /* ---------------- 11. Hubungi dan privasi (draf) ---------------- */
 const DRAF = '<p class="draf"><b>Draf.</b> Kandungan halaman ini perlu disahkan oleh Sekretariat dan Unit Undang-undang MPC sebelum laman diumumkan.</p>';
-page({ fail: 'hubungi.html', tajuk: 'Hubungi kami | PRISMA 2035', desc: 'Hubungi Sekretariat Pelan Hala Tuju Produktiviti Negara 2035.', aktif: '', isi: `
+page({ fail: 'hubungi.html', tajuk: 'Hubungi kami | Hala Tuju 2035', desc: 'Hubungi Sekretariat Pelan Hala Tuju Produktiviti Negara 2035.', aktif: '', isi: `
 ${banner({ crumbs: [[null, 'Hubungi kami']], tajuk: 'Hubungi kami', lead: 'Pertanyaan tentang hala tuju, data atau akses ruang kerja pegawai.' })}
 <section class="sec"><div class="in">${DRAF}
   <div class="contact" style="margin-top:22px">
-    <div><h3>Sekretariat PRISMA 2035</h3><p>Perbadanan Produktiviti Malaysia</p><p>Lorong Produktiviti, Off Jalan Sultan<br>46200 Petaling Jaya, Selangor</p><p>Laman: <a href="https://www.mpc.gov.my">www.mpc.gov.my</a></p></div>
+    <div><h3>Sekretariat Hala Tuju 2035</h3><p>Perbadanan Produktiviti Malaysia</p><p>Lorong Produktiviti, Off Jalan Sultan<br>46200 Petaling Jaya, Selangor</p><p>Laman: <a href="https://www.mpc.gov.my">www.mpc.gov.my</a></p></div>
     <div><h3>Pertanyaan umum dan media</h3><p>E-mel: [e-mel rasmi Sekretariat]</p><p>Telefon: [nombor rasmi]</p><p>Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang</p></div>
     <div><h3>Akses ruang kerja</h3><p>Pegawai yang memerlukan kod akses atau mengalami masalah log masuk boleh menghubungi Sekretariat.</p><p><a href="log-masuk">Ke halaman log masuk &#8594;</a></p></div>
   </div>
 </div></section>
 ` });
-page({ fail: 'privasi.html', tajuk: 'Dasar privasi | PRISMA 2035', desc: 'Dasar privasi dan perlindungan data portal PRISMA 2035.', aktif: '', gsap: false, isi: `
+page({ fail: 'privasi.html', tajuk: 'Dasar privasi | Hala Tuju 2035', desc: 'Dasar privasi dan perlindungan data portal Hala Tuju 2035.', aktif: '', gsap: false, isi: `
 ${banner({ crumbs: [[null, 'Dasar privasi']], tajuk: 'Dasar privasi', lead: 'Bagaimana maklumat anda dikumpul, digunakan dan dilindungi.' })}
 <section class="sec"><div class="in prose">${DRAF}
   <h2>Pelawat portal awam</h2><p>Portal awam tidak memerlukan pendaftaran dan tidak mengumpul maklumat peribadi. Kami tidak menggunakan kuki pengiklanan atau penjejakan pihak ketiga. Pelayar anda mungkin menyimpan pilihan paparan, seperti saiz teks laporan, dalam storan tempatan peranti anda sahaja.</p>
@@ -366,9 +361,9 @@ ${banner({ crumbs: [[null, 'Dasar privasi']], tajuk: 'Dasar privasi', lead: 'Bag
 ` });
 
 /* ---------------- 11. Ralat 404 ---------------- */
-page({ fail: '404.html', tajuk: 'Halaman tidak dijumpai | PRISMA 2035', desc: 'Halaman tidak dijumpai.', aktif: '', gsap: false, isi: `
+page({ fail: '404.html', tajuk: 'Halaman tidak dijumpai | Hala Tuju 2035', desc: 'Halaman tidak dijumpai.', aktif: '', gsap: false, isi: `
 ${banner({ crumbs: [[null, 'Tidak dijumpai']], tajuk: 'Halaman tidak dijumpai', lead: 'Pautan mungkin telah berubah. Cuba menu di atas atau kembali ke laman utama.' })}
 <section class="sec"><div class="in"><a class="btn dark" href="./">&#8592; Kembali ke laman utama</a></div></section>
 ` });
 
-console.log('Siap: 16 halaman, versi', V);
+console.log('Siap: 15 halaman, versi', V);

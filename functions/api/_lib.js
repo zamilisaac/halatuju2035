@@ -114,7 +114,7 @@ export async function sahkanTokenMicrosoft(req, env) {
 // App roles Entra (awalan PRISMA2035. pilihan) → peranan portal; tertinggi dahulu
 const PANGKAT = ['SEK', 'KP', 'TKP', 'PGR'];
 export function perananToken(roles) {
-  const ada = (Array.isArray(roles) ? roles : []).map(r => String(r).replace(/^PRISMA2035\./i, '').toUpperCase())
+  const ada = (Array.isArray(roles) ? roles : []).map(r => String(r).replace(/^(HALATUJU2035|PRISMA2035)\./i, '').toUpperCase())
     .map(r => ({ SEKRETARIAT: 'SEK', SECRETARIAT: 'SEK', PENGARAH: 'PGR', DIRECTOR: 'PGR', TKP: 'TKP', KP: 'KP', DG: 'KP' }[r] || (PERANAN[r] ? r : null))).filter(Boolean);
   return PANGKAT.find(p => ada.includes(p)) || null;
 }

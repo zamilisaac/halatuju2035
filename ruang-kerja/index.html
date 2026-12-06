@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Halatuju 2035 · Kajian Kerangka dan Hala Tuju Produktiviti Negara 2035</title>
+  <meta name="description" content="Sistem pemantauan dan penilaian bagi Kajian Kerangka dan Hala Tuju Produktiviti Negara 2035 – Perbadanan Produktiviti Malaysia (MPC), SPPE">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="theme-color" content="#141414">
+
+  <link rel="stylesheet" href="css/styles.css?v=20261204i">
+  <link rel="stylesheet" href="css/premium.css?v=20261204i">
+
+  <!-- Fon dimuat tanpa menyekat paparan pertama: halaman dilukis dengan fon
+       sistem dahulu, kemudian bertukar apabila fon tema sampai
+       (Barlow Condensed: tajuk · Plus Jakarta Sans: teks · JetBrains Mono: angka KPI). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <!-- defer: dimuat turun serentak semasa HTML dihurai, dilaksana mengikut
+       urutan selepas itu. Sebelum ini 19 skrip menyekat penghuraian. -->
+  <script defer src="js/config.js?v=20261204i"></script>
+  <script defer src="js/dosm.js?v=20261204i"></script>
+  <script defer src="js/malaysia-map.js?v=20261204i"></script>
+  <script defer src="js/utils.js?v=20261204i"></script>
+  <script defer src="js/auth.js?v=20261204i"></script>
+  <script defer src="js/store.js?v=20261204i"></script>
+  <script defer src="js/engine.js?v=20261204i"></script>
+  <script defer src="js/ai.js?v=20261204i"></script>
+  <script defer src="js/ui.js?v=20261204i"></script>
+  <script defer src="js/insights.js?v=20261204i"></script>
+  <script defer src="js/views/monitor.js?v=20261204i"></script>
+  <script defer src="js/views/data.js?v=20261204i"></script>
+  <script defer src="js/views/analytics.js?v=20261204i"></script>
+  <script defer src="js/views/ops.js?v=20261204i"></script>
+  <script defer src="js/views/home.js?v=20261204i"></script>
+  <script defer src="js/views/utama.js?v=20261204i"></script>
+  <script defer src="js/views/negeri.js?v=20261204i"></script>
+  <script defer src="js/views/framework.js?v=20261204i"></script>
+  <script defer src="js/views/agencies.js?v=20261204i"></script>
+  <script defer src="js/views/saringan.js?v=20261204i"></script>
+  <script defer src="js/views/admin.js?v=20261204i"></script>
+  <script defer src="js/views/help.js?v=20261204i"></script>
+  <script defer src="js/main.js?v=20261204i"></script>
+</head>
+<body>
+  <a href="#view" class="skip">Langkau ke kandungan utama</a>
+  <div id="app" class="shell">
+    <header id="sidebar" class="topnav"></header>
+    <main>
+      <header id="topbar"></header>
+      <section id="view" tabindex="-1" aria-live="polite">
+        <!-- rangka sementara: ditunjukkan sehingga data pertama siap dimuat -->
+        <div class="skel-wrap" id="boot-skeleton" aria-hidden="true">
+          <div class="skel skel-title"></div>
+          <div class="skel skel-line"></div>
+          <div class="skel skel-line short"></div>
+          <div class="skel skel-tiles"><i></i><i></i><i></i><i></i></div>
+          <div class="skel skel-block"></div>
+        </div>
+      </section>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+</body>
+</html>

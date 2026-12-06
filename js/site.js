@@ -11,7 +11,7 @@
   }
   // sudah log masuk → pautan ke ruang kerja
   let nama = null; try { nama = sessionStorage.getItem('p2035-masuk'); } catch (e) { }
-  if (nama) document.querySelectorAll('[data-akses-pautan]').forEach(a => { a.href = 'ruang-kerja'; a.querySelector('span').textContent = 'Ruang kerja'; });
+  if (nama) document.querySelectorAll('[data-akses-pautan]').forEach(a => { a.href = '/ruang-kerja/'; a.querySelector('span').textContent = 'Ruang kerja'; });
 
   // tapis kluster dan susun lajur (halaman Negeri dan laporan interaktif)
   document.querySelectorAll('.ctl').forEach(ctl => {
