@@ -691,3 +691,29 @@ body { font-size: 18px; }
 #hlt-muat p { margin: 0; font-size: 15px; font-weight: 500; }
 @keyframes hlt-jalan { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
 @keyframes hlt-masuk { from { opacity: 0; } }
+
+/* D: rangka memuat peta dan ralat */
+.peta:empty { min-height: 340px; border-radius: 10px; background: linear-gradient(100deg, var(--t-bg-2) 30%, #eceef1 50%, var(--t-bg-2) 70%); background-size: 300% 100%; animation: rangka 1.4s ease-in-out infinite; }
+@keyframes rangka { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .peta:empty { animation: none; } }
+.p-ralat { display: grid; justify-items: center; gap: 12px; padding: 48px 16px; border: 1px dashed #cfd3d8; border-radius: 10px; text-align: center; color: var(--t-ink-2); }
+.p-ralat p { margin: 0; }
+
+/* E: halaman 404 */
+.e404 { padding-block: clamp(64px, 10vw, 120px); background: var(--t-bg-2); min-height: 60vh; }
+.e404 h1 { font-size: clamp(36px, 4.4vw, 60px); margin: 10px 0 12px; }
+.e404 .lead { color: var(--t-ink-2); font-size: 19px; max-width: 56ch; margin: 0 0 32px; }
+.e404-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.e404-g a { display: grid; gap: 4px; padding: 18px 20px; background: #fff; border-radius: 8px; border: 1px solid var(--t-line); text-decoration: none; transition: border-color .15s, transform .15s; }
+.e404-g a:hover { border-color: var(--t-red); transform: translateY(-2px); }
+.e404-g b { font-size: 19px; } .e404-g span { color: var(--t-mute); font-size: 14.5px; }
+@media (max-width: 760px) { .e404-g { grid-template-columns: minmax(0, 1fr); } }
+
+/* E: kepala surat cetakan laporan */
+.cetak-h { display: none; }
+@media print {
+  .reader main { display: flex; flex-direction: column; } .reader .cetak-h { order: -1; }
+  .cetak-h { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 3px solid var(--t-red); }
+  .cetak-h img { height: 38px; width: auto; } .cetak-h b { display: block; font-size: 13pt; } .cetak-h span { font-size: 9pt; color: #555; }
+  .banner { padding-top: 0; }
+}

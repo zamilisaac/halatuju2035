@@ -54,15 +54,19 @@
   });
 
   // gerakan halaman dalam (Utama ada skrip sendiri)
-  addEventListener('load', () => {
-    if (!window.gsap || reduce || document.body.dataset.p === 'utama' || document.querySelector('.hero')) return;
+  // 5: GSAP dimuat selepas halaman siap dipaparkan supaya tidak melambatkan paparan pertama
+  const muatGsap = () => { if (reduce || !document.querySelector('[data-gerak]') || window.gsap) return;
+    const sc = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
+    sc('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(() => sc('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')).then(() => dispatchEvent(new Event('gsap:siap'))).catch(() => { }); };
+  addEventListener('load', () => { if (window.requestIdleCallback) requestIdleCallback(muatGsap, { timeout: 1500 }); else setTimeout(muatGsap, 200); });
+  const bawah = el => el.getBoundingClientRect().top > innerHeight;
+  addEventListener('gsap:siap', () => {
+    if (!window.gsap || reduce || document.querySelector('.hero')) return;
     gsap.registerPlugin(ScrollTrigger);
-    gsap.from('.banner .in > *', { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out', stagger: 0.08 });
-    gsap.from('.banner > img', { scale: 1.05, duration: 1.6, ease: 'power2.out' });
-    document.querySelectorAll('.sec .in > *:not(#pokok):not(.bm)').forEach(el => gsap.from(el, { opacity: 0, y: 16, duration: 0.45, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
-    document.querySelectorAll('.neg .bar i, .crit .w i').forEach(el => gsap.from(el, { scaleX: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
+    document.querySelectorAll('.sec .in > *:not(#pokok):not(.bm)').forEach(el => bawah(el) && gsap.from(el, { opacity: 0, y: 16, duration: 0.45, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+    document.querySelectorAll('.neg .bar i, .crit .w i').forEach(el => bawah(el) && gsap.from(el, { scaleX: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
     // A2: carta dilukis: sebenar dahulu, kemudian senario bercabang, kemudian jurang
-    document.querySelectorAll('.chart').forEach(svg => { if (svg.closest('.scrolly')) return; const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });
+    document.querySelectorAll('.chart').forEach(svg => { if (svg.closest('.scrolly') || !bawah(svg)) return; const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });
       tl.from(svg.querySelectorAll('.actual'), { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power2.inOut' })
         .from(svg.querySelectorAll('.dot:not(.dot-t), .lbl, .lbl-s'), { opacity: 0, duration: 0.3, stagger: 0.05 })
         .from(svg.querySelectorAll('.target, .bau, .stress'), { clipPath: 'inset(0 100% 0 0)', duration: 0.9, stagger: 0.12, ease: 'power2.out' }, '<')
@@ -70,13 +74,13 @@
         .from(svg.querySelectorAll('.gap'), { opacity: 0, x: 10, duration: 0.4 }); });
     // A4: pokok kerangka terbuka peringkat demi peringkat
     const pk = document.getElementById('pokok');
-    if (pk) gsap.timeline({ scrollTrigger: { trigger: pk, start: 'top 75%', once: true } })
+    if (pk && bawah(pk)) gsap.timeline({ scrollTrigger: { trigger: pk, start: 'top 75%', once: true } })
       .from(pk.querySelector('.t-asp'), { opacity: 0, y: 14, duration: 0.45, ease: 'power2.out' })
       .from(pk.querySelector('.ln1'), { scaleY: 0, transformOrigin: 'top', duration: 0.3 })
       .from(pk.querySelectorAll('.t-mat > div'), { opacity: 0, y: 14, stagger: 0.12, duration: 0.4 })
       .from(pk.querySelectorAll('.ln2, .ln2 i'), { scaleY: 0, transformOrigin: 'top', duration: 0.3 })
       .from(pk.querySelectorAll('.t-ter > a'), { opacity: 0, y: 18, stagger: 0.12, duration: 0.45 })
       .from(pk.querySelectorAll('.t-ter li'), { opacity: 0, x: -8, stagger: 0.03, duration: 0.25 }, '-=0.2');
-    gsap.from('.bm-c', { opacity: 0, y: 16, stagger: 0.1, duration: 0.4, scrollTrigger: { trigger: '.bm', start: 'top 85%', once: true } });
+    if (document.querySelector('.bm') && bawah(document.querySelector('.bm'))) gsap.from('.bm-c', { opacity: 0, y: 16, stagger: 0.1, duration: 0.4, scrollTrigger: { trigger: '.bm', start: 'top 85%', once: true } });
   });
 }

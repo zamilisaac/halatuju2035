@@ -6,7 +6,7 @@ const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
 const K = JSON.parse(rd('data/kemajuan.json'));   // nilai terkini KPI (kosong sehingga data Kad Skor disahkan)
-const V = '20261206g';   // versi cache CSS/JS
+const V = '20261206h';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,7 +49,7 @@ const footer = `<footer class="foot"><div class="in">
   <ul><li><a href="media">Berita dan artikel</a></li><li><a href="laporan">Laporan dan penerbitan</a></li><li><a href="hubungi">Hubungi kami</a></li><li><a href="privasi">Dasar privasi</a></li><li><a href="log-masuk">Ruang kerja pegawai</a></li></ul>
   <p class="legal">Sumber data: DOSM; Laporan Interim JK Pemandu, 16 Okt 2026; pangkalan data pemantauan. Gambar pasar, Jalan Petaling, orang ramai dan George Town dibekalkan oleh pemilik laman. Gambar lain (Wikimedia Commons): <a href="https://commons.wikimedia.org/w/index.php?curid=202179810">Chareinity</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=82713328">Lah sadzik</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=139434617">HundenvonPenang</a> CC BY-SA 4.0. © 2026 Perbadanan Produktiviti Malaysia.</p>
 </div></footer>`;
-const GSAP = `<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+const GSAP_LAMA = `<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>`;
 // gambar responsif: tambah srcset jika versi -1000 wujud (telefon memuat gambar lebih kecil)
 // gambar pertama dimuat segera (fetchpriority=high); gambar lain hanya bila hampir kelihatan
@@ -72,16 +72,16 @@ const page = ({ fail, tajuk, desc, aktif, isi, js = [], gsap = true, atas = fals
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/token.css?v=${V}">
+${atas ? '<link rel="preload" as="image" href="assets/img/teal-striped-container-cranes-at-tanjung-pelepas.webp" imagesrcset="assets/img/teal-striped-container-cranes-at-tanjung-pelepas-1000.webp 1000w, assets/img/teal-striped-container-cranes-at-tanjung-pelepas.webp 2000w" imagesizes="100vw" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="css/token.css?v=${V}">
 <link rel="stylesheet" href="css/site.css?v=${V}">${kelas === 'gate' ? '\n<style>@view-transition { navigation: none; }</style>' : ''}
 </head>
-<body${kelas ? ` class="${kelas}"` : ''}>
+<body${kelas ? ` class="${kelas}"` : ''}${gsap ? ' data-gerak' : ''}>
 ${header(aktif, atas)}
 <main id="isi" tabindex="-1">
 ${malas(responsif(isi.trim()))}
 </main>
 ${tanpaKaki ? '' : footer}
-${gsap ? GSAP + '\n' : ''}<script src="js/akses.js?v=${V}" defer></script>
+<script src="js/akses.js?v=${V}" defer></script>
 <script src="js/site.js?v=${V}" defer></script>
 ${js.map(f => `<script src="js/${f}.js?v=${V}" defer></script>`).join('\n')}
 </body>
@@ -267,7 +267,7 @@ const bab = [
     <div class="ctl" role="group" aria-label="Tapis kluster"><button type="button" aria-pressed="true" data-k="">Semua</button>${Object.entries(d.kluster).map(([k, c]) => `<button type="button" aria-pressed="false" data-k="${k}">${esc(c.nama)}</button>`).join('')}</div>
     <div class="tw"><table class="kpi st"><caption>Jadual 4.1 Penunjuk negeri (klik tajuk lajur untuk susun)</caption><thead><tr><th scope="col">Negeri</th><th scope="col">Kluster</th><th scope="col" class="num"><button type="button" data-s="lp">Produktiviti (RM)</button></th><th scope="col" class="num"><button type="button" data-s="cagr">Pertumbuhan</button></th><th scope="col" class="num"><button type="button" data-s="dmi">DMI</button></th></tr></thead>
     <tbody>${NG.map(s => `<tr data-k="${s.kluster}" data-lp="${s.lp}" data-cagr="${s.cagr}" data-dmi="${s.dmi}"><th scope="row">${esc(s.nama)}</th><td data-th="Kluster">${esc(d.kluster[s.kluster].nama)}</td><td class="num" data-th="Produktiviti">${num(s.lp)}</td><td class="num" data-th="Pertumbuhan">${s.cagr.toFixed(1)}%</td><td class="num" data-th="DMI">${s.dmi}</td></tr>`).join('')}</tbody></table></div>
-    ${NG.filter(s => s.fokus).map(s => `<div class="box"><small>Contoh: ${esc(s.nama)}</small><p><b>Sektor lonjakan:</b> ${esc(s.fokus.lonjakan)}. <b>Sektor pengupayaan:</b> ${esc(s.fokus.pengupayaan)}. <b>Kekangan utama:</b> ${esc(s.fokus.kekangan)}.</p></div>`).join('')}`],
+    ${NG.filter(s => s.fokus).map(s => `<div class="box"><small>Contoh: ${esc(s.nama)}</small><p><b>Sektor lonjakan:</b> ${esc(s.fokus.lonjakan)}. <b>Sektor pengupayaan:</b> ${esc(s.fokus.pengupayaan)}. <b>Kekangan utama:</b> ${esc(s.fokus.kekangan.replace(/^T([1-3])\b/, 'Teras $1'))}.</p></div>`).join('')}`],
   ['pelaksanaan', 'Pelaksanaan dan tadbir urus', `<h3>Tiga fasa</h3><ol class="pts">${d.fasa.map(f => `<li><b>${esc(f.tempoh.replace('–', ' hingga '))}: ${esc(f.nama)}.</b> ${esc(f.butiran)}.</li>`).join('')}</ol>
     <h3>Tiga peringkat tadbir urus</h3>${d.tadbirUrus.map(g => `<div class="box"><small>${esc(g.peringkat)}</small><p><b>${esc(g.fokus)}.</b> ${esc(g.pihak)}. ${esc(g.tanggungjawab)}.</p></div>`).join('')}
     <h3>Kriteria pemilihan program</h3><ul class="bars">${d.program.kriteria.map(c => `<li><span>${esc(c.tajuk)}</span><span class="w" style="--p:${c.wajaran * 2.5}%"><i></i></span><b>${c.wajaran}%</b></li>`).join('')}</ul>`],
@@ -276,6 +276,7 @@ const bab = [
 ];
 page({ fail: 'laporan-interim.html', tajuk: `${RI.tajuk} | Hala Tuju 2035`, desc: 'Baca Laporan Interim Kajian Kerangka Produktiviti Negara secara interaktif.', aktif: 'laporan', gsap: false, js: ['laporan'], kelas: 'reader', isi: `
 ${banner({ crumbs: [['laporan', 'Laporan'], [null, 'Laporan interaktif']], tajuk: esc(RI.tajuk), lead: `${esc(RI.jenis)} · ${esc(RI.tarikh)} · ${bab.length} bab` })}
+<div class="cetak-h" aria-hidden="true"><img src="assets/img/mpc-logo.png" alt=""><div><b>Hala Tuju 2035 · Pelan Hala Tuju Produktiviti Negara</b><span>Perbadanan Produktiviti Malaysia · versi interaktif</span></div></div>
 <div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
 <section class="rd"><div class="in rgrid">
   <aside class="toc" aria-label="Kandungan laporan">
@@ -369,10 +370,21 @@ ${banner({ crumbs: [[null, 'Dasar privasi']], tajuk: 'Dasar privasi', lead: 'Bag
 </div></section>
 ` });
 
-/* ---------------- 11. Ralat 404 ---------------- */
+/* ---------------- 12. Ralat 404 ---------------- */
 page({ fail: '404.html', tajuk: 'Halaman tidak dijumpai | Hala Tuju 2035', desc: 'Halaman tidak dijumpai.', aktif: '', gsap: false, isi: `
-${banner({ crumbs: [[null, 'Tidak dijumpai']], tajuk: 'Halaman tidak dijumpai', lead: 'Pautan mungkin telah berubah. Cuba menu di atas atau kembali ke laman utama.' })}
-<section class="sec"><div class="in"><a class="btn dark" href="./">&#8592; Kembali ke laman utama</a></div></section>
+<section class="e404"><div class="in">
+  <p class="eyebrow">Ralat 404</p>
+  <h1>Halaman ini tidak dijumpai</h1>
+  <p class="lead">Pautan mungkin telah berubah atau halaman telah dipindahkan. Cuba salah satu halaman di bawah.</p>
+  <div class="e404-g">
+    <a href="./"><b>Utama</b><span>Sasaran dan kemajuan nasional</span></a>
+    <a href="hala-tuju"><b>Hala tuju</b><span>Aspirasi, matlamat dan kerangka</span></a>
+    <a href="teras"><b>Teras</b><span>Tiga teras dan 15 agenda</span></a>
+    <a href="negeri"><b>Negeri</b><span>Peta dan data 14 negeri</span></a>
+    <a href="laporan"><b>Laporan</b><span>Baca laporan interaktif</span></a>
+    <a href="hubungi"><b>Hubungi kami</b><span>Sekretariat Hala Tuju 2035</span></a>
+  </div>
+</div></section>
 ` });
 
 console.log('Siap: 15 halaman, versi', V);

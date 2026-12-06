@@ -25,15 +25,17 @@
     const c = slides[n].querySelector('[data-c]'); if (c) { const o = { v: 72500 }; gsap.to(o, { v: +c.dataset.c, duration: 1.4, delay: 0.3, ease: 'power2.out', onUpdate: () => { c.textContent = 'RM' + Math.round(o.v).toLocaleString('en-US'); } }); }
     const tf = slides[n].querySelector('.tl-fill'); if (tf) { gsap.fromTo(tf, { scaleX: 0 }, { scaleX: 1, duration: 1.4, delay: 0.3, ease: 'power2.out' }); gsap.fromTo(slides[n].querySelector('.tl-now'), { left: '0%' }, { left: '47.4%', duration: 1.4, delay: 0.3, ease: 'power2.out' }); } }
 
-  if (window.gsap && !reduce) {
+  // GSAP dimuat oleh js/site.js selepas halaman dipaparkan (peristiwa gsap:siap).
+  // Slaid pertama tidak dianimasi semula kerana sudah kelihatan; elemen di atas lipatan tidak disembunyikan.
+  last = 0;
+  const bawah = el => el.getBoundingClientRect().top > innerHeight;
+  const mula = () => {
+    if (!window.gsap || reduce) return;
     gsap.registerPlugin(ScrollTrigger);
-    animTitle(0);
-    gsap.from('.nav .in > *', { opacity: 0, y: -10, duration: 0.4, ease: 'power2.out', stagger: 0.08 });
-    gsap.from('.doc', { opacity: 0, y: 14, duration: 0.4, ease: 'power2.out', stagger: 0.1, delay: 0.3 });
-    const reveal = (sel, trig, extra) => gsap.from(sel, Object.assign({ opacity: 0, y: 16, filter: 'blur(4px)', duration: 0.45, ease: 'power2.out', stagger: 0.1, scrollTrigger: { trigger: trig || sel, start: 'top 85%', once: true } }, extra || {}));
+    const reveal = (sel, trig, extra) => { const els = gsap.utils.toArray(sel).filter(bawah); if (els.length) gsap.from(els, Object.assign({ opacity: 0, y: 16, filter: 'blur(4px)', duration: 0.45, ease: 'power2.out', stagger: 0.1, scrollTrigger: { trigger: trig || sel, start: 'top 85%', once: true } }, extra || {})); };
     document.querySelectorAll('.sh, .sp').forEach((el) => reveal(el, el));
     reveal('.glist li', '.goals');
-    const svg = document.querySelector('.chartbox .chart'); if (svg) gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', once: true } })
+    const svg = document.querySelector('.chartbox .chart'); if (svg && bawah(svg)) gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', once: true } })
       .from(svg.querySelectorAll('.actual'), { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power2.inOut' })
       .from(svg.querySelectorAll('.dot:not(.dot-t), .lbl, .lbl-s'), { opacity: 0, duration: 0.3, stagger: 0.05 })
       .from(svg.querySelectorAll('.target, .bau'), { clipPath: 'inset(0 100% 0 0)', duration: 0.9, stagger: 0.12, ease: 'power2.out' }, '<')
@@ -41,8 +43,9 @@
       .from(svg.querySelectorAll('.gap'), { opacity: 0, x: 10, duration: 0.4 });
     document.querySelectorAll('.figs b').forEach((b) => { const n = +b.dataset.n, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.2, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v); }, scrollTrigger: { trigger: '.figband', start: 'top 80%', once: true } }); });
     reveal('.card', '.cards', { stagger: 0.12 });
-    gsap.from('.tl .prog', { scaleX: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.tl', start: 'top 80%', once: true } });
+    if (bawah(document.querySelector('.tl'))) gsap.from('.tl .prog', { scaleX: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.tl', start: 'top 80%', once: true } });
     reveal('.ph', '.tl', { stagger: 0.15 });
     reveal('.media .in > div > *, .nlist a', '.media', { stagger: 0.08 });
-  }
+  };
+  if (window.gsap) mula(); else addEventListener('gsap:siap', mula, { once: true });
 }

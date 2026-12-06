@@ -194,7 +194,7 @@
 
     document.getElementById('topbar').innerHTML = `<div class="crumbs"><a href="#dashboard">${C.appName}</a> <span>/</span> <b>${U.esc(view.title)}</b></div><span class="small muted">Tempoh laporan <b>${E.reportingPeriod()}</b> · tarikh akhir ${U.dt(E.dueDate())}</span>`;
     const ft = document.getElementById('footer'); if (ft && !ft.innerHTML) ft.innerHTML = `<div class="ft-in"><div class="ft-b"><img class="ft-logo" src="img/mpc-logo.png" alt="Perbadanan Produktiviti Malaysia (MPC)"><a href="#dashboard" class="tn-logo"><b>HALATUJU</b><small class="tn-tag">2035</small></a>
-      <p class="small"><b>P</b>emantauan, <b>R</b>isiko, <b>I</b>mpak, <b>S</b>asaran, <b>M</b>etrik, <b>A</b>nalitik.<br>Sistem Pemantauan & Penilaian bagi<br>Kajian Kerangka dan Hala Tuju Produktiviti Negara 2035.<br>${C.org}</p></div>
+      <p class="small">Ruang kerja pemantauan Pelan Hala Tuju Produktiviti Negara 2035.<br>Perbadanan Produktiviti Malaysia</p></div>
       ${GROUPS.map(g => `<div><h4>${g[0]}</h4>${g[0] === 'Pemantauan' && E.pageOk('dashboard') ? '<a href="#dashboard">Utama</a>' : ''}${g[1].map(([r, l]) => `<a href="#${r}">${l}</a>`).join('')}</div>`).join('')}</div>
       <div class="ft-c small">© ${new Date().getFullYear()} Perbadanan Produktiviti Malaysia (MPC) · Prototaip – data demo kecuali dinyatakan</div>`;
     document.body.classList.toggle('is-home', !!view.home);

@@ -5,7 +5,12 @@
   const rm = n => 'RM' + Math.round(n).toLocaleString('en-US');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let P, K;
-  if (els.length) try { [P, K] = await Promise.all([fetch('data/peta.json').then(r => r.json()), fetch('data/kerangka.json').then(r => r.json())]); } catch (e) { return; }
+  // D: rangka memuat dipaparkan oleh CSS (.peta:empty); jika gagal, mesej dengan butang Cuba lagi
+  const muat = () => Promise.all([fetch('data/peta.json').then(r => { if (!r.ok) throw 0; return r.json(); }), fetch('data/kerangka.json').then(r => { if (!r.ok) throw 0; return r.json(); })]);
+  if (els.length) try { [P, K] = await muat(); } catch (e) {
+    els.forEach(el => { el.innerHTML = '<div class="p-ralat" role="alert"><p><b>Peta tidak dapat dimuatkan.</b> Semak sambungan internet anda.</p><button type="button" class="btn dark">Cuba lagi</button></div>'; el.querySelector('button').onclick = () => location.reload(); });
+    return;
+  }
   if (P) {
     const by = Object.fromEntries(K.negeri.map(n => [n.kod, n])); by.LBN = { ...by.SBH, nota: 'dinilai bersama Sabah' }; by.PJY = { ...by.KUL, nota: 'dinilai bersama Kuala Lumpur' };
     const lps = K.negeri.map(n => n.lp), lo = Math.min(...lps), hi = Math.max(...lps), cg = K.negeri.map(n => n.cagr), clo = Math.min(...cg), chi = Math.max(...cg);
@@ -18,7 +23,7 @@
     const profil = n => `<p class="pk">Kluster ${n.kluster} · ${esc(K.kluster[n.kluster].nama)}</p><h3>${esc(n.nama)}</h3>
       <div class="pg2"><div><b>${rm(n.lp)}</b><span>produktiviti setiap pekerja</span></div><div><b>${n.cagr.toFixed(1)}%</b><span>pertumbuhan setahun</span></div><div><b>${n.epi}</b><span>EPI</span></div><div><b>${n.dmi}</b><span>DMI</span></div></div>
       <p class="vs ${n.lp < K.purataNasional ? 'lo' : 'hi'}">${n.lp < K.purataNasional ? rm(K.purataNasional - n.lp) + ' di bawah' : rm(n.lp - K.purataNasional) + ' di atas'} purata nasional</p>
-      ${n.nota ? `<p class="muted">${esc(n.nota)}</p>` : ''}${n.fokus ? `<p><b>Sektor lonjakan:</b> ${esc(n.fokus.lonjakan)}<br><b>Kekangan:</b> ${esc(n.fokus.kekangan)}</p>` : ''}
+      ${n.nota ? `<p class="muted">${esc(n.nota)}</p>` : ''}${n.fokus ? `<p><b>Sektor lonjakan:</b> ${esc(n.fokus.lonjakan)}<br><b>Kekangan:</b> ${esc(n.fokus.kekangan.replace(/^T([1-3])\b/, 'Teras $1'))}</p>` : ''}
       <p class="muted">Arah intervensi: ${esc(K.kluster[n.kluster].arah)}.</p>`;
     els.forEach(el => {
       let mode = el.dataset.peta || 'lp';

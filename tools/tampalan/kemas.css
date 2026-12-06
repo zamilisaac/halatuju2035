@@ -1,0 +1,46 @@
+/* Halatuju 2035 · kemasan ruang kerja (D dan E). Dipasang oleh tools/salin-prisma.py */
+
+/* breadcrumb */
+.hlt-bc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; font: 600 12.5px/1.4 var(--t-font); letter-spacing: .08em; text-transform: uppercase; color: var(--t-mute); }
+.hlt-bc a { color: var(--t-ink-2); text-decoration: none; } .hlt-bc a:hover { color: var(--t-red); text-decoration: underline; }
+.hlt-bc [aria-current] { color: var(--t-ink); }
+
+/* lencana teras penuh */
+.pm-id.hlt-wide { width: auto !important; min-width: 0; padding: 2px 9px !important; border-radius: 999px !important; white-space: nowrap; font-size: 11.5px !important; letter-spacing: .04em; }
+
+/* keadaan kosong */
+#view .empty.hlt-kosong { display: grid; justify-items: center; gap: 8px; padding: 34px 20px; font-size: 14.5px; color: var(--t-ink-2); }
+#view .empty.hlt-kosong > svg { width: 34px; height: 34px; color: #b9bec6; }
+
+/* tiada akses */
+.hlt-akses { max-width: 560px; margin: 48px auto; text-align: center; background: #fff; border-radius: 14px; padding: 40px 32px; box-shadow: var(--t-shadow); border-top: 5px solid var(--t-red); }
+.hlt-akses .i { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--t-red-soft); color: var(--t-red); } .hlt-akses .i svg { width: 30px; height: 30px; }
+.hlt-akses h2 { font: 600 24px/1.2 var(--t-font); margin: 0 0 8px; } .hlt-akses p { margin: 0 0 6px; color: var(--t-ink-2); } .hlt-akses .m { color: var(--t-mute); font-size: 14px; }
+.hlt-akses .a { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+/* jalur ralat sambungan */
+#hlt-ralat { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9000; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px); background: #2a1214; color: #fff; padding: 12px 14px 12px 18px; border-radius: 10px; box-shadow: 0 16px 40px -16px rgba(0,0,0,.5); border-left: 4px solid var(--t-red); font: 500 14.5px/1.4 var(--t-font); }
+#hlt-ralat .btn { background: #fff; color: var(--t-ink); border: 0; white-space: nowrap; }
+
+/* butang mod gelap dalam menu akaun */
+.hlt-tema { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--t-line); border-radius: 8px; background: none; font: 500 14px var(--t-font); color: inherit; cursor: pointer; }
+.hlt-tema svg { width: 18px; height: 18px; } .hlt-tema:hover { border-color: var(--t-ink); }
+
+/* mod gelap: penapis warna menyeluruh; gambar, peta dan logo dikembalikan */
+html[data-tema="gelap"] { background: #111; }
+html[data-tema="gelap"] body { filter: invert(.9) hue-rotate(180deg); background: #fff; }
+html[data-tema="gelap"] :is(img, video, picture, canvas, .ldr-map, #mymap image) { filter: invert(1) hue-rotate(180deg); }
+html[data-tema="gelap"] :is(.card, .tile, .pr-blk, .hlt-akses, .dd-m, .me-m) { box-shadow: none !important; }
+html[data-tema="gelap"] #hlt-cetak { display: none; }
+
+/* kepala surat cetakan (tersembunyi pada skrin) */
+#hlt-cetak { display: none; }
+@media print {
+  html[data-tema] body { filter: none !important; }
+  #hlt-cetak { display: flex !important; align-items: center; gap: 16px; padding: 0 0 12px; margin: 0 0 16px; border-bottom: 3px solid var(--t-red); font-family: var(--t-font); }
+  #hlt-cetak img { height: 40px; width: auto; filter: none !important; }
+  #hlt-cetak b { display: block; font-size: 13pt; } #hlt-cetak span { font-size: 9pt; color: #555; }
+  #hlt-cetak em { margin-left: auto; font-style: normal; font-size: 8pt; font-weight: 700; letter-spacing: .12em; color: var(--t-red); border: 1px solid var(--t-red); padding: 3px 8px; }
+  #sidebar, .pr-chip, .hlt-bc, #hlt-ralat, #hlt-muat, .ut-ctl, .bn, #bottomnav, .ver-bar, button { display: none !important; }
+  #view { padding: 0 !important; } .card, .pr-blk { box-shadow: none !important; break-inside: avoid; }
+}

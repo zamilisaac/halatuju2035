@@ -23,7 +23,7 @@ shutil.copy(os.path.join(H, 'tools', 'tampalan', 'auth-sesi.js'), os.path.join(R
 shutil.copy(os.path.join(H, 'tools', 'tampalan', 'peranan.js'), os.path.join(RK, 'js', 'peranan.js'))
 shutil.copy(os.path.join(H, 'tools', 'tampalan', 'peranan.css'), os.path.join(RK, 'css', 'peranan.css'))
 ix0 = os.path.join(RK, 'index.html'); s0 = open(ix0).read()
-s0 = re.sub(r'(<link rel="stylesheet" href="css/premium\.css[^"]*">)', r'\1\n  <link rel="stylesheet" href="css/peranan.css">', s0, 1)
+s0 = re.sub(r'(<link rel="stylesheet" href="css/premium\.css[^"]*">)', r'\1\n  <link rel="stylesheet" href="css/peranan.css">', s0, count=1)
 s0 = s0.replace('</body>', '  <script defer src="js/peranan.js"></script>\n</body>', 1)
 open(ix0, 'w').write(s0)
 # 2c. token reka bentuk bersama, penyelarasan fon dan skrin memuat (A, B)
@@ -33,6 +33,13 @@ s0 = open(ix0).read()
 s0 = re.sub(r'https://fonts\.googleapis\.com/css2\?family=Barlow\+Condensed[^"]*', 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap', s0)
 s0 = s0.replace('<link rel="stylesheet" href="css/peranan.css">', '<link rel="stylesheet" href="css/token.css">\n  <link rel="stylesheet" href="css/peranan.css">\n  <link rel="stylesheet" href="css/selaras.css">', 1)
 s0 = re.sub(r'(<body[^>]*>)', r'\1\n  <div id="hlt-muat" role="status" aria-live="polite"><div class="b"><img src="/assets/img/mpc-logo.png" alt="Perbadanan Produktiviti Malaysia" width="1342" height="558"><div class="bar"><i></i></div><p>Menyediakan ruang kerja anda…</p></div></div>', s0, count=1)
+open(ix0, 'w').write(s0)
+# 2d. kemasan D dan E
+shutil.copy(os.path.join(H, 'tools', 'tampalan', 'kemas.js'), os.path.join(RK, 'js', 'kemas.js'))
+shutil.copy(os.path.join(H, 'tools', 'tampalan', 'kemas.css'), os.path.join(RK, 'css', 'kemas.css'))
+s0 = open(ix0).read()
+s0 = s0.replace('<link rel="stylesheet" href="css/selaras.css">', '<link rel="stylesheet" href="css/selaras.css">\n  <link rel="stylesheet" href="css/kemas.css">', 1)
+s0 = s0.replace('<script defer src="js/peranan.js"></script>', '<script defer src="js/peranan.js"></script>\n  <script defer src="js/kemas.js"></script>', 1)
 open(ix0, 'w').write(s0)
 # 3. pelayan
 st = os.path.join(FN, 'state.js'); s = open(st).read()
@@ -73,6 +80,11 @@ for root, _, files in os.walk(RK):
         for a, b in GANTI: s = re.sub(a, b, s)
         s = s.replace('Halatuju 2035 2035', 'Halatuju 2035')
         if s != o: open(p, 'w', encoding='utf-8').write(s); n += 1
+# tagline footer asal membentuk akronim nama sumber: gantikan dengan tagline Halatuju
+mj = os.path.join(RK, 'js', 'main.js'); s = open(mj, encoding='utf-8').read()
+s = re.sub(r'<p class="small"><b>P</b>emantauan, <b>R</b>isiko, <b>I</b>mpak, <b>S</b>asaran, <b>M</b>etrik, <b>A</b>nalitik\.<br>[^<]*<br>[^<]*<br>\$\{C\.org\}</p>',
+           '<p class="small">Ruang kerja pemantauan Pelan Hala Tuju Produktiviti Negara 2035.<br>Perbadanan Produktiviti Malaysia</p>', s)
+open(mj, 'w', encoding='utf-8').write(s)
 ver = subprocess.run(['git', '-C', P, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
 open(os.path.join(RK, 'VERSI-SUMBER.txt'), 'w').write(ver + '\n')
 print('Siap: ruang-kerja dikemas kini daripada sumber', ver, '·', n, 'fail dijenamakan semula')
