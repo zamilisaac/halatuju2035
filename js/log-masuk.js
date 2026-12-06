@@ -37,12 +37,11 @@
     const fmt = e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); e.target.value = (v.match(/.{1,4}/g) || []).join('-'); };
     // kod demo + peranan
     const fd = $('demof'), msg = $('msg');
-    $('koddemo').addEventListener('input', fmt);
     fd.addEventListener('submit', async e => {
       e.preventDefault();
       const kod = fd.kod.value.trim(), per = (fd.querySelector('[name=peranan]:checked') || {}).value, b = fd.querySelector('[type=submit]');
       msg.className = 'msg';
-      if (kod.replace(/-/g, '').length < 8) { msg.textContent = 'Masukkan kod demo.'; fd.kod.focus(); return; }
+      if (kod.replace(/[^A-Za-z0-9]/g, '').length < 4) { msg.textContent = 'Masukkan kod demo.'; fd.kod.focus(); return; }
       if (!per) { msg.textContent = 'Pilih peranan.'; return; }
       b.disabled = true; b.textContent = 'Menyemak…'; msg.textContent = '';
       try { await Akses.logMasukDemo(kod, per); location.replace('ruang-kerja'); }
