@@ -41,6 +41,13 @@ s0 = open(ix0).read()
 s0 = s0.replace('<link rel="stylesheet" href="css/selaras.css">', '<link rel="stylesheet" href="css/selaras.css">\n  <link rel="stylesheet" href="css/kemas.css">', 1)
 s0 = s0.replace('<script defer src="js/peranan.js"></script>', '<script defer src="js/peranan.js"></script>\n  <script defer src="js/kemas.js"></script>', 1)
 open(ix0, 'w').write(s0)
+# 2e. data pejabat wilayah (sistem NRO dan lain-lain) dalam Struktur › Negeri
+shutil.copy(os.path.join(H, 'tools', 'tampalan', 'wilayah.js'), os.path.join(RK, 'js', 'wilayah.js'))
+shutil.copy(os.path.join(H, 'tools', 'tampalan', 'wilayah.css'), os.path.join(RK, 'css', 'wilayah.css'))
+s0 = open(ix0).read()
+s0 = s0.replace('<link rel="stylesheet" href="css/kemas.css">', '<link rel="stylesheet" href="css/kemas.css">\n  <link rel="stylesheet" href="css/wilayah.css">', 1)
+s0 = s0.replace('<script defer src="js/kemas.js"></script>', '<script defer src="js/kemas.js"></script>\n  <script defer src="js/wilayah.js"></script>', 1)
+open(ix0, 'w').write(s0)
 # 3. pelayan
 st = os.path.join(FN, 'state.js'); s = open(st).read()
 a = "export async function verifyToken(request, env) {\n"
