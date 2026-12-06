@@ -6,7 +6,7 @@ const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
 const K = JSON.parse(rd('data/kemajuan.json'));   // nilai terkini KPI (kosong sehingga data Kad Skor disahkan)
-const V = '20261206f';   // versi cache CSS/JS
+const V = '20261206g';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,6 +51,13 @@ const footer = `<footer class="foot"><div class="in">
 </div></footer>`;
 const GSAP = `<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>`;
+// gambar responsif: tambah srcset jika versi -1000 wujud (telefon memuat gambar lebih kecil)
+// gambar pertama dimuat segera (fetchpriority=high); gambar lain hanya bila hampir kelihatan
+const malas = html => { let n = 0; return html.replace(/<img (?![^>]*loading=)/g, () => n++ === 0 ? '<img fetchpriority="high" ' : '<img loading="lazy" decoding="async" '); };
+const responsif = html => html.replace(/<img src="assets\/img\/([\w-]+)\.webp"([^>]*)>/g, (m, n, rest) => {
+  if (!fs.existsSync(new URL(`assets/img/${n}-1000.webp`, root))) return m;
+  return `<img src="assets/img/${n}.webp" srcset="assets/img/${n}-1000.webp 1000w, assets/img/${n}.webp 2000w"${/sizes=/.test(rest) ? '' : ' sizes="100vw"'}${rest}>`;
+});
 const page = ({ fail, tajuk, desc, aktif, isi, js = [], gsap = true, atas = false, kelas = '', tanpaKaki = false }) => fs.writeFileSync(new URL(fail, root), `<!doctype html>
 <html lang="ms">
 <head>
@@ -63,13 +70,15 @@ const page = ({ fail, tajuk, desc, aktif, isi, js = [], gsap = true, atas = fals
 <link rel="apple-touch-icon" href="assets/img/ikon-180.png">
 <meta name="theme-color" content="#22252b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/token.css?v=${V}">
 <link rel="stylesheet" href="css/site.css?v=${V}">${kelas === 'gate' ? '\n<style>@view-transition { navigation: none; }</style>' : ''}
 </head>
 <body${kelas ? ` class="${kelas}"` : ''}>
 ${header(aktif, atas)}
 <main id="isi" tabindex="-1">
-${isi.trim()}
+${malas(responsif(isi.trim()))}
 </main>
 ${tanpaKaki ? '' : footer}
 ${gsap ? GSAP + '\n' : ''}<script src="js/akses.js?v=${V}" defer></script>
@@ -159,7 +168,7 @@ ${sec('penanda-aras', 'Pengajaran antarabangsa', `<div class="ctl" role="group" 
 const tabsTeras = n => `<nav class="tabs" aria-label="Tiga teras">${d.teras.map(t => `<a href="teras-${TERAS[t.id].n}"${TERAS[t.id].n === n ? ' aria-current="page"' : ''}>Teras ${TERAS[t.id].n}<span>: ${esc(TERAS[t.id].pendek)}</span></a>`).join('')}</nav>`;
 page({ fail: 'teras.html', tajuk: 'Teras | Hala Tuju 2035', desc: 'Tiga teras dan lima belas agenda strategik Pelan Hala Tuju Produktiviti Negara 2035.', aktif: 'teras', isi: `
 ${banner({ img: IMG.pasar, alt: 'Peniaga di pasar malam', crumbs: [[null, 'Teras']], tajuk: 'Tiga teras hala tuju', lead: `${nAgenda} agenda strategik, setiap satu dengan KPI output dan KPI hasil.` })}
-${sec('', '', `<div class="cards">${d.teras.map(t => { const x = TERAS[t.id]; return `<a class="card tilt" href="teras-${x.n}"><img src="assets/img/${x.img}" alt="${esc(x.alt)}"${x.pos ? ` style="object-position:${x.pos}"` : ''}><span class="go" aria-hidden="true">&#8594;</span><div class="t"><small>Teras ${x.n} · ${t.agenda.length} agenda</small><h3>${esc(x.pendek)}</h3></div></a>`; }).join('')}</div>`)}
+${sec('', '', `<div class="cards">${d.teras.map(t => { const x = TERAS[t.id]; return `<a class="card tilt" href="teras-${x.n}"><img src="assets/img/${x.img}" sizes="(max-width: 600px) 100vw, 33vw" alt="${esc(x.alt)}"${x.pos ? ` style="object-position:${x.pos}"` : ''}><span class="go" aria-hidden="true">&#8594;</span><div class="t"><small>Teras ${x.n} · ${t.agenda.length} agenda</small><h3>${esc(x.pendek)}</h3></div></a>`; }).join('')}</div>`)}
 ${sec('', 'Semua agenda', `<div class="tcols">${d.teras.map(t => `<div><h3><a href="teras-${TERAS[t.id].n}">Teras ${TERAS[t.id].n}</a></h3><p>${esc(t.nama)}</p><ol>${t.agenda.map(a => `<li><a href="teras-${TERAS[t.id].n}#agenda-${a.kod}"><span>${a.kod}</span>${esc(a.nama)}</a></li>`).join('')}</ol></div>`).join('')}</div>`, { alt: true })}
 ` });
 d.teras.forEach(t => {

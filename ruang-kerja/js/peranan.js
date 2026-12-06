@@ -76,7 +76,10 @@
       el.innerHTML = '<b>Akses Halatuju 2035</b> menggunakan kod demo dan pilihan peranan di halaman log masuk. Peranan: Sekretariat (pentadbir), Pengarah, Timbalan Ketua Pengarah dan Ketua Pengarah.'; });
   };
   let t = null;
-  const jalan = () => { clearTimeout(t); t = setTimeout(() => { header(); utama(); pentadbiran(); }, 30); };
+  // B: tutup skrin memuat bila aplikasi siap dipaparkan (atau selepas 10 saat sebagai sandaran)
+  const siap = () => { const m = document.getElementById('hlt-muat'); if (m && !m.classList.contains('siap')) { m.classList.add('siap'); setTimeout(() => m.remove(), 500); } };
+  setTimeout(siap, 10000);
+  const jalan = () => { clearTimeout(t); t = setTimeout(() => { header(); utama(); pentadbiran(); if (document.querySelector('#view > *')) siap(); }, 30); };
   new MutationObserver(jalan).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener('hashchange', jalan); jalan();
 })(window.PULSE);

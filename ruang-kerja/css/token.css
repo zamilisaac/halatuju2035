@@ -1,0 +1,14 @@
+/* Halatuju 2035 · token reka bentuk bersama
+   Dimuat oleh portal awam (css/site.css) DAN ruang kerja (/ruang-kerja/css/token.css,
+   disalin oleh tools/salin-prisma.py). Ubah warna, fon atau jejari di sini sahaja. */
+:root {
+  --t-red: #ed1c24; --t-red-d: #c4141b; --t-red-soft: #fde8e9;
+  --t-ink: #23262b; --t-ink-2: #4a4f57; --t-mute: #6b7079;
+  --t-char: #22252b; --t-bg: #ffffff; --t-bg-2: #f5f6f7; --t-line: #e6e8eb;
+  --t-font: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --t-w-text: 400; --t-w-mid: 500; --t-w-strong: 600;
+  --t-r: 6px; --t-r-lg: 10px; --t-r-pill: 999px;
+  --t-shadow: 0 18px 40px -28px rgba(0, 0, 0, .35);
+  --t-ease: cubic-bezier(.2, 0, 0, 1);
+  --t-nav-h: 72px;
+}

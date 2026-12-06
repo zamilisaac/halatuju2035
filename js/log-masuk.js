@@ -1,5 +1,7 @@
 // PRISMA 2035 · halaman log masuk (replika aliran PRISMA: Microsoft + kod akses)
 (async () => {
+  // B: skrin peralihan sama seperti ruang kerja (tiada kelipan putih)
+  const ke = () => { document.body.insertAdjacentHTML('beforeend', '<div id="hlt-muat" role="status"><div class="b"><img src="assets/img/mpc-logo.png" alt="Perbadanan Produktiviti Malaysia" width="1342" height="558"><div class="bar"><i></i></div><p>Menyediakan ruang kerja anda…</p></div></div>'); setTimeout(() => location.replace('/ruang-kerja/'), 250); };
   const card = document.getElementById('auth'), asal = card.innerHTML, $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MS = '<svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>';
@@ -44,7 +46,7 @@
       if (kod.replace(/[^A-Za-z0-9]/g, '').length < 4) { msg.textContent = 'Masukkan kod demo.'; fd.kod.focus(); return; }
       if (!per) { msg.textContent = 'Pilih peranan.'; return; }
       b.disabled = true; b.textContent = 'Menyemak…'; msg.textContent = '';
-      try { await Akses.logMasukDemo(kod, per); location.replace('/ruang-kerja/'); }
+      try { await Akses.logMasukDemo(kod, per); ke(); }
       catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = 'Masuk'; }
     });
     // kod jemputan peribadi (e-mel + kod)
@@ -56,7 +58,7 @@
       if (!emel || !f.emel.checkValidity()) { msg2.textContent = 'Masukkan e-mel yang sah.'; f.emel.focus(); return; }
       if (kod.replace(/-/g, '').length < 12) { msg2.textContent = 'Kod akses mempunyai 12 aksara.'; f.kod.focus(); return; }
       b.disabled = true; msg2.textContent = '';
-      try { await Akses.logMasukKod(emel, kod); location.replace('/ruang-kerja/'); }
+      try { await Akses.logMasukKod(emel, kod); ke(); }
       catch (err) { msg2.textContent = err.message; b.disabled = false; }
     });
     if (info.mod === 'demo') { const dm = $('demo'); dm.hidden = false; dm.innerHTML = '<p><b>Mod pratonton.</b> Pangkalan data belum disambung. Gunakan kod <code>DEMO-2035-PRSM</code>; semua dalam pelayar ini sahaja.</p>'; }
