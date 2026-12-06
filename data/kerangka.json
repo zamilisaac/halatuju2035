@@ -1,0 +1,1226 @@
+{
+ "sumber": "PRISMA js/config.js · Laporan Interim JK Pemandu, 16 Okt 2026",
+ "ditarik": "2026-12-06",
+ "aspirasi": "Malaysia mencapai tahap produktiviti setanding negara maju terpilih",
+ "matlamat": [
+  "Meningkatkan produktiviti dan daya saing negara bagi memacu pertumbuhan ekonomi mampan dan kesejahteraan rakyat",
+  "Meningkatkan produktiviti negeri bagi mengurangkan jurang produktiviti antara negeri"
+ ],
+ "teras": [
+  {
+   "id": "T1",
+   "nama": "Peningkatan Keupayaan Produktif Firma dan Tenaga Kerja",
+   "agenda": [
+    {
+     "kod": "1.1",
+     "nama": "Pemantapan pengurusan dan kecekapan operasi firma",
+     "output": [
+      {
+       "kpi": "PMKS melaksanakan projek Lean dengan penjimatan terukur",
+       "unit": "syarikat",
+       "sasaran": 600
+      },
+      {
+       "kpi": "Firma memperoleh pensijilan sistem pengurusan",
+       "unit": "syarikat",
+       "sasaran": 300
+      },
+      {
+       "kpi": "Pemilik/eksekutif PMKS tamat program kepimpinan produktiviti",
+       "unit": "orang",
+       "sasaran": 2000
+      },
+      {
+       "kpi": "Firma menjalani diagnostik dan menerima laporan penanda aras",
+       "unit": "syarikat",
+       "sasaran": 1500
+      },
+      {
+       "kpi": "Kilang mencapai pengurangan pembaziran sekurang-kurangnya 15%",
+       "unit": "kilang",
+       "sasaran": 150
+      }
+     ],
+     "hasil": {
+      "kpi": "Peningkatan nilai ditambah per pekerja firma peserta",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 10,
+      "sumber": "Tinjauan firma MPC (sebelum/selepas)"
+     }
+    },
+    {
+     "kod": "1.2",
+     "nama": "Percepatan penerimagunaan digital, AI, automasi dan inovasi",
+     "output": [
+      {
+       "kpi": "Firma menyiapkan penilaian kesediaan dan pelan transformasi digital",
+       "unit": "syarikat",
+       "sasaran": 1200
+      },
+      {
+       "kpi": "Projek automasi siap dilaksana dengan geran padanan",
+       "unit": "projek",
+       "sasaran": 400
+      },
+      {
+       "kpi": "Firma melaksanakan sekurang-kurangnya satu kes guna AI dalam operasi",
+       "unit": "syarikat",
+       "sasaran": 500
+      },
+      {
+       "kpi": "Pusat demonstrasi beroperasi",
+       "unit": "pusat",
+       "sasaran": 6
+      },
+      {
+       "kpi": "PMKS memfailkan permohonan harta intelek pertama",
+       "unit": "syarikat",
+       "sasaran": 250
+      }
+     ],
+     "hasil": {
+      "kpi": "Peningkatan produktiviti buruh firma yang menerima pakai teknologi",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 15,
+      "sumber": "Tinjauan firma MPC; data DOSM"
+     }
+    },
+    {
+     "kod": "1.3",
+     "nama": "Pengukuhan bakat masa hadapan, reka bentuk kerja dan upah berasaskan produktiviti",
+     "output": [
+      {
+       "kpi": "Pekerja tamat latihan semula bersijil",
+       "unit": "orang",
+       "sasaran": 20000
+      },
+      {
+       "kpi": "Syarikat melaksanakan sistem upah berasaskan produktiviti",
+       "unit": "syarikat",
+       "sasaran": 800
+      },
+      {
+       "kpi": "Majikan melaksanakan reka bentuk semula kerja atau aturan kerja fleksibel",
+       "unit": "syarikat",
+       "sasaran": 300
+      },
+      {
+       "kpi": "Graduan/pelatih TVET ditempatkan dalam pekerjaan berkaitan bidang",
+       "unit": "orang",
+       "sasaran": 5000
+      },
+      {
+       "kpi": "Pekerja memperoleh sijil kemahiran digital diiktiraf",
+       "unit": "orang",
+       "sasaran": 15000
+      }
+     ],
+     "hasil": {
+      "kpi": "Peningkatan purata gaji bulanan pekerja yang dilatih",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 8,
+      "sumber": "Data gaji PERKESO / majikan"
+     }
+    },
+    {
+     "kod": "1.4",
+     "nama": "Pengukuhan produktiviti hijau dan daya tahan firma",
+     "output": [
+      {
+       "kpi": "Firma melaksanakan langkah kecekapan tenaga selepas audit",
+       "unit": "syarikat",
+       "sasaran": 400
+      },
+      {
+       "kpi": "PMKS menerbitkan laporan atau penilaian ESG pertama",
+       "unit": "syarikat",
+       "sasaran": 700
+      },
+      {
+       "kpi": "Firma melaksanakan projek guna semula/kitar semula sisa industri",
+       "unit": "syarikat",
+       "sasaran": 200
+      },
+      {
+       "kpi": "Firma mempunyai pelan kesinambungan perniagaan yang diuji",
+       "unit": "syarikat",
+       "sasaran": 500
+      },
+      {
+       "kpi": "Produk memperoleh pensijilan hijau",
+       "unit": "produk",
+       "sasaran": 300
+      }
+     ],
+     "hasil": {
+      "kpi": "Pengurangan intensiti tenaga (kWj per RM1,000 output) firma peserta",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 12,
+      "sumber": "Audit tenaga; bil utiliti firma"
+     }
+    },
+    {
+     "kod": "1.5",
+     "nama": "Peralihan tenaga kerja kepada aktiviti bernilai tambah tinggi",
+     "output": [
+      {
+       "kpi": "Pengurangan pekerja asing berkemahiran rendah di firma peserta",
+       "unit": "orang",
+       "sasaran": 5000
+      },
+      {
+       "kpi": "Pekerja beralih ke jawatan berkemahiran tinggi",
+       "unit": "orang",
+       "sasaran": 4000
+      },
+      {
+       "kpi": "Wanita dan belia ditempatkan dalam pekerjaan bernilai tinggi",
+       "unit": "orang",
+       "sasaran": 6000
+      },
+      {
+       "kpi": "Pencari kerja dipadankan merentas sektor/negeri",
+       "unit": "orang",
+       "sasaran": 8000
+      },
+      {
+       "kpi": "Pekerja gig didaftarkan dalam skim perlindungan dan latihan",
+       "unit": "orang",
+       "sasaran": 50000
+      }
+     ],
+     "hasil": {
+      "kpi": "Peratus peserta yang beralih ke pekerjaan berkemahiran tinggi/sederhana dalam 12 bulan",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 30,
+      "sumber": "Data PERKESO; jejakan peserta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "nama": "Peningkatan Peluang Pasaran dan Pengembangan Firma",
+   "agenda": [
+    {
+     "kod": "2.1",
+     "nama": "Penskalaan firma produktif dan peluasan akses pasaran",
+     "output": [
+      {
+       "kpi": "Firma berpotensi tinggi menamatkan program pecutan",
+       "unit": "syarikat",
+       "sasaran": 300
+      },
+      {
+       "kpi": "PMKS membuat eksport pertama",
+       "unit": "syarikat",
+       "sasaran": 600
+      },
+      {
+       "kpi": "PMKS menjual di platform e-dagang rentas sempadan",
+       "unit": "syarikat",
+       "sasaran": 2000
+      },
+      {
+       "kpi": "Firma memperoleh pensijilan standard pasaran sasaran",
+       "unit": "syarikat",
+       "sasaran": 400
+      },
+      {
+       "kpi": "Nilai jualan dimeterai melalui pemadanan perniagaan",
+       "unit": "RM juta",
+       "sasaran": 800
+      }
+     ],
+     "hasil": {
+      "kpi": "Peningkatan nilai jualan eksport firma peserta",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 20,
+      "sumber": "Data MATRADE / JKDM"
+     }
+    },
+    {
+     "kod": "2.2",
+     "nama": "Pengukuhan pembangunan pembekal dan limpahan produktiviti rantaian nilai",
+     "output": [
+      {
+       "kpi": "Vendor tempatan menamatkan program pembangunan vendor",
+       "unit": "syarikat",
+       "sasaran": 250
+      },
+      {
+       "kpi": "PMKS memperoleh kontrak pertama dengan MNC",
+       "unit": "syarikat",
+       "sasaran": 200
+      },
+      {
+       "kpi": "Pembekal menerima pemindahan amalan produktiviti daripada firma peneraju",
+       "unit": "syarikat",
+       "sasaran": 300
+      },
+      {
+       "kpi": "Kluster industri aktif dengan pelan tindakan bersama",
+       "unit": "kluster",
+       "sasaran": 8
+      },
+      {
+       "kpi": "Rantaian nilai sektor fokus dipetakan dengan pelan pengukuhan",
+       "unit": "sektor",
+       "sasaran": 10
+      }
+     ],
+     "hasil": {
+      "kpi": "Nilai kontrak baharu pembekal tempatan dengan firma peneraju",
+      "unit": "RM juta",
+      "garisDasar": 0,
+      "sasaran": 500,
+      "sumber": "Laporan firma peneraju"
+     }
+    },
+    {
+     "kod": "2.3",
+     "nama": "Pengukuhan penghiliran dan pengekalan nilai domestik",
+     "output": [
+      {
+       "kpi": "Projek penghiliran agro-komoditi baharu beroperasi",
+       "unit": "projek",
+       "sasaran": 40
+      },
+      {
+       "kpi": "Projek pemprosesan mineral hiliran diluluskan",
+       "unit": "projek",
+       "sasaran": 10
+      },
+      {
+       "kpi": "Peratus nilai perolehan kerajaan kepada pembekal tempatan",
+       "unit": "%",
+       "sasaran": 70
+      },
+      {
+       "kpi": "Produk baharu bernilai tambah tinggi dilancarkan ke pasaran",
+       "unit": "produk",
+       "sasaran": 120
+      },
+      {
+       "kpi": "Pelaburan hiliran petrokimia/bio direalisasikan",
+       "unit": "RM juta",
+       "sasaran": 2000
+      }
+     ],
+     "hasil": {
+      "kpi": "Peningkatan nilai ditambah domestik rantaian penghiliran sasaran",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 10,
+      "sumber": "DOSM – Jadual Input-Output"
+     }
+    },
+    {
+     "kod": "2.4",
+     "nama": "Pengukuhan penyebaran teknologi dan amalan produktif kepada PMKS",
+     "output": [
+      {
+       "kpi": "PMKS menerima khidmat nasihat dan melaksanakan cadangan",
+       "unit": "syarikat",
+       "sasaran": 3000
+      },
+      {
+       "kpi": "Pusat penyebaran teknologi serantau beroperasi",
+       "unit": "pusat",
+       "sasaran": 5
+      },
+      {
+       "kpi": "Ahli aktif komuniti amalan produktiviti",
+       "unit": "orang",
+       "sasaran": 3000
+      },
+      {
+       "kpi": "PMKS melanggan pakej teknologi mampu milik",
+       "unit": "syarikat",
+       "sasaran": 5000
+      },
+      {
+       "kpi": "PMKS dinilai untuk pengiktirafan amalan produktif",
+       "unit": "syarikat",
+       "sasaran": 500
+      }
+     ],
+     "hasil": {
+      "kpi": "Peningkatan produktiviti buruh PMKS yang menerima khidmat",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 8,
+      "sumber": "Tinjauan firma MPC"
+     }
+    },
+    {
+     "kod": "2.5",
+     "nama": "Pemerkasaan pengkomersialan penyelidikan dan pemindahan teknologi",
+     "output": [
+      {
+       "kpi": "Projek R&D padanan dengan industri dimulakan",
+       "unit": "projek",
+       "sasaran": 150
+      },
+      {
+       "kpi": "Teknologi IPT dikomersialkan",
+       "unit": "teknologi",
+       "sasaran": 80
+      },
+      {
+       "kpi": "Perjanjian pelesenan teknologi ditandatangani",
+       "unit": "perjanjian",
+       "sasaran": 100
+      },
+      {
+       "kpi": "Pusat kecemerlangan dengan dana industri beroperasi",
+       "unit": "pusat",
+       "sasaran": 6
+      },
+      {
+       "kpi": "Projek pembuktian konsep dibiayai dan disiapkan",
+       "unit": "projek",
+       "sasaran": 120
+      }
+     ],
+     "hasil": {
+      "kpi": "Nilai jualan produk/teknologi yang dikomersialkan",
+      "unit": "RM juta",
+      "garisDasar": 0,
+      "sasaran": 50,
+      "sumber": "Laporan IPT / pemegang lesen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "nama": "Peningkatan Persekitaran Persaingan Sihat dan Institusi Berkesan",
+   "agenda": [
+    {
+     "kod": "3.1",
+     "nama": "Reformasi kawal selia, pengukuhan persaingan dan pemudahcaraan perniagaan",
+     "output": [
+      {
+       "kpi": "Cadangan peraturan baharu melalui penilaian impak peraturan",
+       "unit": "peraturan",
+       "sasaran": 150
+      },
+      {
+       "kpi": "Proses perniagaan dipermudah atau dimansuhkan",
+       "unit": "proses",
+       "sasaran": 300
+      },
+      {
+       "kpi": "Lesen/permit perniagaan diproses sepenuhnya dalam talian",
+       "unit": "jenis lesen",
+       "sasaran": 120
+      },
+      {
+       "kpi": "Kajian pasaran dan advokasi persaingan diselesaikan",
+       "unit": "kajian",
+       "sasaran": 12
+      },
+      {
+       "kpi": "Penambahbaikan reformasi perniagaan dilaksanakan",
+       "unit": "reformasi",
+       "sasaran": 40
+      }
+     ],
+     "hasil": {
+      "kpi": "Penjimatan kos pematuhan perniagaan",
+      "unit": "RM juta setahun",
+      "garisDasar": 0,
+      "sasaran": 200,
+      "sumber": "Kajian kos pematuhan MPC"
+     }
+    },
+    {
+     "kod": "3.2",
+     "nama": "Pemudahcaraan pembiayaan dan pelaburan produktif",
+     "output": [
+      {
+       "kpi": "Nilai pembiayaan automasi diluluskan kepada PMKS",
+       "unit": "RM juta",
+       "sasaran": 1500
+      },
+      {
+       "kpi": "Projek pelaburan diluluskan dengan syarat KPI produktiviti",
+       "unit": "projek",
+       "sasaran": 200
+      },
+      {
+       "kpi": "PMKS memperoleh pembiayaan alternatif",
+       "unit": "syarikat",
+       "sasaran": 3000
+      },
+      {
+       "kpi": "Nilai pembiayaan hijau diluluskan",
+       "unit": "RM juta",
+       "sasaran": 1000
+      },
+      {
+       "kpi": "Pelaburan berkualiti tinggi diluluskan dalam sektor fokus",
+       "unit": "RM juta",
+       "sasaran": 20000
+      }
+     ],
+     "hasil": {
+      "kpi": "Nilai pelaburan produktif yang diluluskan melalui program",
+      "unit": "RM juta",
+      "garisDasar": 0,
+      "sasaran": 1000,
+      "sumber": "MIDA; bank pembangunan"
+     }
+    },
+    {
+     "kod": "3.3",
+     "nama": "Pengukuhan infrastruktur dan keterhubungan ekonomi",
+     "output": [
+      {
+       "kpi": "Kawasan perindustrian dengan liputan gentian optik",
+       "unit": "kawasan",
+       "sasaran": 150
+      },
+      {
+       "kpi": "Proses pelepasan kargo didigitalkan sepenuhnya",
+       "unit": "proses",
+       "sasaran": 25
+      },
+      {
+       "kpi": "Taman perindustrian dinaik taraf kepada taman pintar",
+       "unit": "taman",
+       "sasaran": 10
+      },
+      {
+       "kpi": "Kawasan industri dengan bekalan utiliti dinaik taraf",
+       "unit": "kawasan",
+       "sasaran": 30
+      },
+      {
+       "kpi": "Panjang jalan penghubung luar bandar dinaik taraf",
+       "unit": "km",
+       "sasaran": 500
+      }
+     ],
+     "hasil": {
+      "kpi": "Pengurangan masa transit kargo di koridor sasaran",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 15,
+      "sumber": "MOT; pengendali pelabuhan"
+     }
+    },
+    {
+     "kod": "3.4",
+     "nama": "Pemerkasaan kerajaan digital dan produktiviti perkhidmatan awam",
+     "output": [
+      {
+       "kpi": "Perkhidmatan kerajaan didigitalkan hujung ke hujung",
+       "unit": "perkhidmatan",
+       "sasaran": 200
+      },
+      {
+       "kpi": "Agensi berkongsi data melalui platform bersepadu",
+       "unit": "agensi",
+       "sasaran": 80
+      },
+      {
+       "kpi": "Agensi diukur dengan indeks produktiviti sektor awam",
+       "unit": "agensi",
+       "sasaran": 60
+      },
+      {
+       "kpi": "Proses perkhidmatan awam dipermudah",
+       "unit": "proses",
+       "sasaran": 250
+      },
+      {
+       "kpi": "Penjawat awam memperoleh sijil kompetensi digital",
+       "unit": "orang",
+       "sasaran": 30000
+      }
+     ],
+     "hasil": {
+      "kpi": "Pengurangan masa purata urusan perkhidmatan kerajaan sasaran",
+      "unit": "%",
+      "garisDasar": 0,
+      "sasaran": 30,
+      "sumber": "MAMPU; agensi pelaksana"
+     }
+    },
+    {
+     "kod": "3.5",
+     "nama": "Pemantapan integriti, ketelusan dan kebolehramalan dasar",
+     "output": [
+      {
+       "kpi": "Intervensi dasar berasaskan Behavioural Insights diuji",
+       "unit": "intervensi",
+       "sasaran": 25
+      },
+      {
+       "kpi": "Peratus nilai perolehan diterbitkan dalam portal terbuka",
+       "unit": "%",
+       "sasaran": 90
+      },
+      {
+       "kpi": "Cadangan peraturan melalui konsultasi awam dalam talian",
+       "unit": "peraturan",
+       "sasaran": 200
+      },
+      {
+       "kpi": "Penilaian impak dasar diterbitkan",
+       "unit": "laporan",
+       "sasaran": 20
+      },
+      {
+       "kpi": "Peraturan baharu diumumkan sekurang-kurangnya 6 bulan sebelum berkuat kuasa",
+       "unit": "%",
+       "sasaran": 80
+      }
+     ],
+     "hasil": {
+      "kpi": "Skor persepsi kebolehramalan dasar dalam tinjauan perniagaan",
+      "unit": "skor (0–100)",
+      "garisDasar": 55,
+      "sasaran": 70,
+      "sumber": "Tinjauan sentimen perniagaan MPC"
+     }
+    }
+   ]
+  }
+ ],
+ "langkah": [
+  {
+   "tajuk": "Klasifikasi Kluster Negeri",
+   "soalan": "Apakah kedudukan dan corak struktur ekonomi negeri?",
+   "hasil": "Tiga kluster negeri dengan arah intervensi tersendiri"
+  },
+  {
+   "tajuk": "Penentuan Sektor Fokus",
+   "soalan": "Sektor manakah yang menaikkan siling dan lantai produktiviti?",
+   "hasil": "Sektor Lonjakan dan Sektor Pengupayaan setiap negeri"
+  },
+  {
+   "tajuk": "Diagnosis Kekangan",
+   "soalan": "Apakah kekangan yang paling mengikat bagi sektor fokus?",
+   "hasil": "1–2 kekangan utama (T1/T2/T3) bagi setiap sektor fokus"
+  },
+  {
+   "tajuk": "Padanan Teras dan Inisiatif",
+   "soalan": "Inisiatif manakah yang paling berkesan meleraikannya?",
+   "hasil": "Pelan Tindakan Sektor Fokus Negeri"
+  },
+  {
+   "tajuk": "Pelaksanaan dan Pemantauan",
+   "soalan": "Adakah produktiviti meningkat seperti yang disasarkan?",
+   "hasil": "Laporan kemajuan tahunan dan pelan yang dikemas kini"
+  }
+ ],
+ "tadbirUrus": [
+  {
+   "peringkat": "Nasional",
+   "fokus": "Hala tuju dasar, data dan penyelarasan rentas kementerian",
+   "pihak": "Majlis Produktiviti Negara (MPN); Kementerian Ekonomi (pemilik dasar); MPC (urus setia, M&E); DOSM (data)",
+   "tanggungjawab": "Meluluskan sasaran, klasifikasi kluster dan piawaian KPI; memperakukan pelan negeri; menyelesaikan isu eskalasi rentas kementerian"
+  },
+  {
+   "peringkat": "Sektoral",
+   "fokus": "Agenda sektor dan rantaian nilai merentas negeri",
+   "pihak": "Kementerian peneraju sektor (cth. MITI, KPKM, MOTAC) bersama Nexus Produktiviti",
+   "tanggungjawab": "Menyelaraskan sektor fokus merentas negeri; memiliki inisiatif dan mereka bentuk program sektor; menghubungkan rantaian nilai"
+  },
+  {
+   "peringkat": "Negeri",
+   "fokus": "Sektor lonjakan, pengupayaan dan intervensi mengikut kluster",
+   "pihak": "Kerajaan negeri dan UPEN; Platform Sektor Fokus Negeri",
+   "tanggungjawab": "Memilih sektor fokus dan inisiatif keutamaan; memiliki pelan tindakan; memperuntukkan sumber dan mengemukakan isu di luar bidang kuasa"
+  }
+ ],
+ "fasa": [
+  {
+   "tempoh": "2026–2027",
+   "nama": "Pembangunan dan rintis",
+   "butiran": "Pelan hala tuju, garis dasar, KPI dan agensi peneraju; inisiatif berimpak segera; rintis sektor dan negeri"
+  },
+  {
+   "tempoh": "2028–2030",
+   "nama": "Peluasan",
+   "butiran": "Peluasan ke semua negeri; pengukuhan rantaian nilai; penilaian impak pada 2030"
+  },
+  {
+   "tempoh": "2031–2035",
+   "nama": "Institusionalisasi",
+   "butiran": "Pengukuhan institusi; pembiayaan berterusan; penilaian akhir pada 2035"
+  }
+ ],
+ "risiko": [
+  {
+   "risiko": "Kelewatan data sektor dan negeri",
+   "mitigasi": "Perkongsian data DOSM–MPC; tinjauan firma"
+  },
+  {
+   "risiko": "Kapasiti UPEN tidak seragam",
+   "mitigasi": "Pasukan teknikal MPC–UPEN"
+  },
+  {
+   "risiko": "Tumpuan tersebar dan inisiatif bertindih",
+   "mitigasi": "Had bilangan sektor fokus; semakan portfolio tahunan"
+  },
+  {
+   "risiko": "Kekangan di luar bidang kuasa negeri",
+   "mitigasi": "Diangkat kepada MPN"
+  }
+ ],
+ "penandaAras": [
+  {
+   "no": "01",
+   "amalan": "Sektor fokus mengikut kekuatan negeri",
+   "negara": "UK",
+   "keutamaan": "Tinggi"
+  },
+  {
+   "no": "02",
+   "amalan": "Kluster industri dengan firma peneraju",
+   "negara": "Korea",
+   "keutamaan": "Tinggi"
+  },
+  {
+   "no": "03",
+   "amalan": "Sokongan firma berasaskan pertumbuhan",
+   "negara": "Singapura",
+   "keutamaan": "Tinggi"
+  },
+  {
+   "no": "04",
+   "amalan": "Pekerja asing & automasi berfasa",
+   "negara": "Singapura",
+   "keutamaan": "Tinggi"
+  },
+  {
+   "no": "05",
+   "amalan": "Latihan semula pertengahan kerjaya",
+   "negara": "Singapura",
+   "keutamaan": "Tinggi"
+  },
+  {
+   "no": "06",
+   "amalan": "Khidmat nasihat digital PMKS",
+   "negara": "Jerman",
+   "keutamaan": "Quick win"
+  },
+  {
+   "no": "07",
+   "amalan": "Data produktiviti negeri & sektor",
+   "negara": "UK",
+   "keutamaan": "Quick win"
+  },
+  {
+   "no": "08",
+   "amalan": "Peta kemahiran khusus sektor",
+   "negara": "Singapura",
+   "keutamaan": "Quick win"
+  }
+ ],
+ "trajektori": {
+  "years": [
+   2016,
+   2021,
+   2025,
+   2030,
+   2035
+  ],
+  "actual": [
+   72500,
+   93200,
+   104600,
+   null,
+   null
+  ],
+  "target": [
+   null,
+   null,
+   104600,
+   129200,
+   149300
+  ],
+  "bau": [
+   null,
+   null,
+   104600,
+   116300,
+   125300
+  ],
+  "stress": [
+   null,
+   null,
+   104600,
+   106000,
+   113300
+  ]
+ },
+ "pertumbuhan": {
+  "actual": 3.3,
+  "period": "2021–2025",
+  "basis": "harga malar 2015 (sahkan dengan DOSM)",
+  "src": "DOSM – Prestasi Produktiviti Malaysia; Laporan Interim JK Pemandu (16 Okt 2026)"
+ },
+ "kpiImpak": {
+  "baseline": "2.2% setahun (2015–2025)",
+  "target": "3.6% setahun (RMK13: 2026–2030) · 4.0% (2031–2035)"
+ },
+ "jurangNexus": {
+  "y2017": [
+   74045,
+   103955
+  ],
+  "y2025": [
+   89639,
+   119298
+  ]
+ },
+ "kluster": {
+  "1": {
+   "nama": "Peneraju",
+   "warna": "#0f766e",
+   "arah": "Pendalaman nilai dan inovasi"
+  },
+  "2": {
+   "nama": "Pertengahan",
+   "warna": "#d97706",
+   "arah": "Pemerkasaan keupayaan dan peningkatan skala"
+  },
+  "3": {
+   "nama": "Pengukuhan",
+   "warna": "#b91c1c",
+   "arah": "Pengukuhan asas produktiviti"
+  }
+ },
+ "negeri": [
+  {
+   "kod": "PNG",
+   "nama": "Pulau Pinang",
+   "kluster": 1,
+   "epi": 91.2,
+   "dmi": 94.6,
+   "lp": 105585,
+   "cagr": 2.1,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "SGR",
+   "nama": "Selangor",
+   "kluster": 1,
+   "epi": 82.3,
+   "dmi": 85.4,
+   "lp": 102991,
+   "cagr": 2.8,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "KUL",
+   "nama": "WP Kuala Lumpur",
+   "kluster": 1,
+   "epi": 72.7,
+   "dmi": 73.7,
+   "lp": 100223,
+   "cagr": 2.1,
+   "nota": "termasuk W.P. Putrajaya",
+   "fokus": null
+  },
+  {
+   "kod": "NSN",
+   "nama": "Negeri Sembilan",
+   "kluster": 2,
+   "epi": 61.2,
+   "dmi": 69.4,
+   "lp": 106401,
+   "cagr": 1.5,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "MLK",
+   "nama": "Melaka",
+   "kluster": 2,
+   "epi": 47.7,
+   "dmi": 63.5,
+   "lp": 109928,
+   "cagr": 1.7,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "JHR",
+   "nama": "Johor",
+   "kluster": 2,
+   "epi": 51.5,
+   "dmi": 62.7,
+   "lp": 80156,
+   "cagr": 2.5,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "KDH",
+   "nama": "Kedah",
+   "kluster": 2,
+   "epi": 45.4,
+   "dmi": 49.4,
+   "lp": 82215,
+   "cagr": 1.4,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "PRK",
+   "nama": "Perak",
+   "kluster": 2,
+   "epi": 45.8,
+   "dmi": 48.3,
+   "lp": 87230,
+   "cagr": 1.9,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "PHG",
+   "nama": "Pahang",
+   "kluster": 2,
+   "epi": 52.7,
+   "dmi": 40,
+   "lp": 106316,
+   "cagr": 2.7,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "TRG",
+   "nama": "Terengganu",
+   "kluster": 2,
+   "epi": 40.4,
+   "dmi": 35.8,
+   "lp": 106815,
+   "cagr": 0.9,
+   "nota": null,
+   "fokus": null
+  },
+  {
+   "kod": "SWK",
+   "nama": "Sarawak",
+   "kluster": 2,
+   "epi": 54.6,
+   "dmi": 23.1,
+   "lp": 129525,
+   "cagr": 0.9,
+   "nota": "Produktiviti tertinggi tetapi DMI rendah; perlombongan 21.0% KDNK",
+   "fokus": null
+  },
+  {
+   "kod": "SBH",
+   "nama": "Sabah",
+   "kluster": 3,
+   "epi": 26.2,
+   "dmi": 11.2,
+   "lp": 62070,
+   "cagr": 0.6,
+   "nota": "termasuk W.P. Labuan",
+   "fokus": {
+    "lonjakan": "Petroleum, kimia, getah dan plastik",
+    "pengupayaan": "Pengangkutan dan logistik",
+    "kekangan": "T3 – 3.3 infrastruktur & keterhubungan (koridor industri–pelabuhan)"
+   }
+  },
+  {
+   "kod": "PLS",
+   "nama": "Perlis",
+   "kluster": 3,
+   "epi": 8.1,
+   "dmi": 23.8,
+   "lp": 84394,
+   "cagr": -0.5,
+   "nota": "Produktiviti menguncup -0.5% setahun",
+   "fokus": null
+  },
+  {
+   "kod": "KTN",
+   "nama": "Kelantan",
+   "kluster": 3,
+   "epi": 20.4,
+   "dmi": 19.2,
+   "lp": 71084,
+   "cagr": 1.9,
+   "nota": null,
+   "fokus": null
+  }
+ ],
+ "purataNasional": 99265,
+ "nexus": [
+  {
+   "kod": "N01",
+   "nama": "Agro-makanan",
+   "peneraju": [
+    "KPKM",
+    "MARDI"
+   ]
+  },
+  {
+   "kod": "N02",
+   "nama": "Automotif",
+   "peneraju": [
+    "MITI",
+    "MIDA"
+   ]
+  },
+  {
+   "kod": "N03",
+   "nama": "Farmaseutikal",
+   "peneraju": [
+    "MITI",
+    "KKM"
+   ]
+  },
+  {
+   "kod": "N04",
+   "nama": "Perkhidmatan Profesional",
+   "peneraju": [
+    "KE",
+    "MPC"
+   ]
+  },
+  {
+   "kod": "N05",
+   "nama": "Pembinaan & Alam Bina",
+   "peneraju": [
+    "KKR",
+    "CIDB"
+   ]
+  },
+  {
+   "kod": "N06",
+   "nama": "Logistik",
+   "peneraju": [
+    "MOT",
+    "MITI"
+   ]
+  },
+  {
+   "kod": "N07",
+   "nama": "Pelancongan",
+   "peneraju": [
+    "MOTAC",
+    "MPC"
+   ]
+  },
+  {
+   "kod": "N08",
+   "nama": "Jentera & Peralatan (M&E)",
+   "peneraju": [
+    "MITI",
+    "MIDA"
+   ]
+  },
+  {
+   "kod": "N09",
+   "nama": "Penjagaan Kesihatan Swasta",
+   "peneraju": [
+    "KKM",
+    "MPC"
+   ]
+  },
+  {
+   "kod": "N10",
+   "nama": "Kimia & Produk Kimia",
+   "peneraju": [
+    "MITI",
+    "MIDA"
+   ]
+  },
+  {
+   "kod": "N11",
+   "nama": "Elektrikal & Elektronik (E&E)",
+   "peneraju": [
+    "MITI",
+    "MIDA"
+   ]
+  },
+  {
+   "kod": "N12",
+   "nama": "Digital",
+   "peneraju": [
+    "KD",
+    "MDEC"
+   ]
+  },
+  {
+   "kod": "N13",
+   "nama": "Peruncitan & Makanan dan Minuman",
+   "peneraju": [
+    "KPDN",
+    "SMECORP"
+   ]
+  },
+  {
+   "kod": "N14",
+   "nama": "Aeroangkasa",
+   "peneraju": [
+    "MITI",
+    "NAICO"
+   ]
+  }
+ ],
+ "sektorLuas": {
+  "Perkhidmatan": {
+   "gdp": 59.5,
+   "lp": 99000,
+   "sme": 2.8
+  },
+  "Pembuatan": {
+   "gdp": 23,
+   "lp": 141000,
+   "sme": 2.1
+  },
+  "Perlombongan": {
+   "gdp": 5.7,
+   "lp": 1300000,
+   "sme": 11.5
+  },
+  "Pertanian": {
+   "gdp": null,
+   "lp": 57000,
+   "sme": 1.2
+  },
+  "Pembinaan": {
+   "gdp": null,
+   "lp": 53000,
+   "sme": 1.5
+  }
+ },
+ "program": {
+  "tajuk": "Program Produktiviti Negara (MPC 2027–2035)",
+  "sumber": [
+   {
+    "no": "01",
+    "tajuk": "Inisiatif Sedia Ada",
+    "butiran": "Daripada pelan nasional (cth. NIMP) serta program agensi kerajaan dan swasta"
+   },
+   {
+    "no": "02",
+    "tajuk": "Inisiatif Baharu (Agenda Cadangan)",
+    "butiran": "Diterajui kerajaan dan disokong pihak swasta"
+   },
+   {
+    "no": "03",
+    "tajuk": "Inisiatif Swasta",
+    "butiran": "Dijana pihak swasta dan disokong agensi kerajaan"
+   },
+   {
+    "no": "04",
+    "tajuk": "Inisiatif MPC",
+    "butiran": "Dibangunkan MPC sebagai peranan MPC dalam kajian ini"
+   },
+   {
+    "no": "05",
+    "tajuk": "RMKe-13",
+    "butiran": "Program yang telah dirancang dalam RMKe-13 untuk MPC"
+   }
+  ],
+  "kriteria": [
+   {
+    "kod": "A",
+    "tajuk": "Kesan Langsung kepada Produktiviti",
+    "wajaran": 35,
+    "butiran": "Peningkatan output per pekerja, nilai ditambah per jam bekerja, penjimatan kos dan masa"
+   },
+   {
+    "kod": "B",
+    "tajuk": "Skala Impak Nasional",
+    "wajaran": 25,
+    "butiran": "Bilangan firma, pekerja, sektor ekonomi dan negeri yang mendapat manfaat"
+   },
+   {
+    "kod": "C",
+    "tajuk": "Kesan Limpahan Ekonomi",
+    "wajaran": 20,
+    "butiran": "Potensi meningkatkan rantaian bekalan, inovasi, daya saing dan produktiviti sektor lain"
+   },
+   {
+    "kod": "D",
+    "tajuk": "Kebolehlaksanaan dan Kebolehskalaan",
+    "wajaran": 10,
+    "butiran": "Keupayaan melaksanakan program secara meluas, kos pelaksanaan dan kesediaan agensi"
+   },
+   {
+    "kod": "E",
+    "tajuk": "Kebolehukuran dan Bukti Keberhasilan",
+    "wajaran": 10,
+    "butiran": "Kejelasan KPI, garis dasar, sasaran dan bukti yang boleh mengesahkan impak"
+   }
+  ]
+ },
+ "projekMPC": [
+  {
+   "id": "MPC-01",
+   "name": "Program Peningkatan Produktiviti Melalui Pemerkasaan Pekerjaan dan Transformasi Industri",
+   "agenda": "1.3",
+   "agendas2": [
+    "1.1",
+    "1.5"
+   ],
+   "target": 1000,
+   "unit": "syarikat",
+   "kpi": "Syarikat melaksanakan perubahan proses kerja, teknologi atau kemahiran dengan peningkatan produktiviti yang diukur"
+  },
+  {
+   "id": "MPC-02",
+   "name": "RDCI – Program R&D Penyelesaian Masalah Produktiviti Menyeluruh Berasaskan Keperluan Industri Tumpuan",
+   "agenda": "2.5",
+   "agendas2": [
+    "2.4",
+    "1.2"
+   ],
+   "target": 300,
+   "unit": "syarikat",
+   "kpi": "Syarikat mengguna pakai penyelesaian R&D (sasaran lebih kecil kerana intervensi lebih mendalam)"
+  },
+  {
+   "id": "MPC-03",
+   "name": "Memperkukuh Ekosistem yang Kondusif bagi Melonjakkan Pertumbuhan Produktiviti dan Daya Saing Negara",
+   "agenda": "3.1",
+   "agendas2": [],
+   "target": 2000,
+   "unit": "syarikat",
+   "kpi": "Syarikat menggunakan kemudahan atau penyelesaian ekosistem yang menghasilkan perubahan operasi",
+   "note": "Agenda sokongan: Mekanisme Pelaksanaan Bersepadu (Nasional → Sektoral → Negeri)"
+  },
+  {
+   "id": "MPC-04",
+   "name": "Pemantapan Pendekatan Behavioural Insights ke Arah Memperkukuh Dasar dan Peraturan Negara",
+   "agenda": "3.5",
+   "agendas2": [
+    "3.4"
+   ],
+   "target": 500,
+   "unit": "syarikat",
+   "kpi": "Syarikat menunjukkan perubahan tingkah laku yang diukur (cth. peningkatan pematuhan atau penggunaan perkhidmatan)"
+  },
+  {
+   "id": "MPC-05",
+   "name": "Memperkukuh Amalan Baik Peraturan",
+   "agenda": "3.1",
+   "agendas2": [],
+   "target": 5000,
+   "unit": "syarikat menerima manfaat",
+   "kpi": "Syarikat mengalami pengurangan kos pematuhan, masa atau langkah proses akibat reformasi peraturan",
+   "note": "Agenda utama belum dinyatakan dalam taklimat – padanan sementara 3.1 (Teras T3)"
+  }
+ ]
+}

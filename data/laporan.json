@@ -1,0 +1,16 @@
+{
+ "_nota": "Untuk membuka muat turun: letak fail PDF dalam assets/dokumen/ dan isi 'pdf' (cth. assets/dokumen/laporan-interim.pdf) serta 'saiz', kemudian jalankan node tools/bina.mjs",
+ "laporan": [
+  { "id": "interim", "jenis": "Laporan Interim", "tarikh": "16 Okt 2026", "tajuk": "Laporan Interim Kajian Kerangka Produktiviti Negara", "tajukPendek": "Kajian Kerangka Produktiviti Negara",
+    "ringkasan": "Sasaran produktiviti 2035, kerangka tiga teras, pendekatan kluster negeri dan cadangan tadbir urus pelaksanaan.", "interaktif": "laporan-interim", "pdf": null, "saiz": null },
+  { "id": "akhir", "jenis": "Laporan Akhir", "tarikh": "Tarikh akan dimaklumkan", "tajuk": "Pelan Hala Tuju Produktiviti Negara 2035", "tajukPendek": "Pelan Hala Tuju Produktiviti Negara 2035",
+    "ringkasan": "Dokumen pelan hala tuju yang lengkap selepas kajian dimuktamadkan dan diluluskan.", "interaktif": null, "pdf": null, "saiz": null },
+  { "id": "kemajuan-2027", "jenis": "Laporan Kemajuan", "tarikh": "Selepas kitaran pemantauan pertama", "tajuk": "Laporan Kemajuan Tahunan 2027", "tajukPendek": "Laporan Kemajuan Tahunan",
+    "ringkasan": "Kemajuan KPI, program dan negeri berdasarkan data pemantauan PRISMA.", "interaktif": null, "pdf": null, "saiz": null }
+ ],
+ "berita": [
+  { "jenis": "Berita", "tarikh": "16 Okt 2026", "tajuk": "Laporan Interim Kajian Kerangka Produktiviti Negara dibentangkan", "ringkasan": "Laporan menetapkan sasaran RM149,300 setiap pekerja menjelang 2035 dan tiga teras pelaksanaan.", "pautan": "laporan-interim", "gambar": "kuala-lumpur-skyline-at-night.jpg", "contoh": true },
+  { "jenis": "Kenyataan", "tarikh": "Dis 2026", "tajuk": "Data produktiviti negeri 2025 dikemas kini", "ringkasan": "Data produktiviti buruh 14 negeri dikemas kini berdasarkan terbitan terkini DOSM.", "pautan": "negeri", "gambar": null, "contoh": true },
+  { "jenis": "Berita", "tarikh": "Dis 2026", "tajuk": "Pemantauan bulanan program PRISMA bermula", "ringkasan": "Agensi peneraju mula melaporkan kemajuan program setiap bulan melalui sistem PRISMA.", "pautan": null, "gambar": null, "contoh": true }
+ ]
+}
