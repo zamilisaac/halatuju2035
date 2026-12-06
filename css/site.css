@@ -764,3 +764,7 @@ body { font-size: 18px; }
   .gerak .nampak.sh::before, .gerak .media .lab.nampak::before, .gerak .cap .eb.nampak::before { transform: scaleX(1); }
   .gerak .eyebrow:not(.sh) { clip-path: inset(0 100% 0 0); transition: clip-path .8s cubic-bezier(.2, 0, 0, 1); } .gerak .eyebrow.nampak { clip-path: inset(0 0 0 0); }
 }
+/* kontras teks garis masa (WCAG AA): label fasa dan lencana Kini menggunakan warna lebih gelap */
+.gm-f { color: color-mix(in srgb, var(--fc) 70%, #000); }
+.gf2 .gm-f { color: #5f646c; }
+.gm-h em { background: var(--t-red-d); }
