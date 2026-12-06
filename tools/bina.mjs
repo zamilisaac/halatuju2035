@@ -6,7 +6,7 @@ const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
 const K = JSON.parse(rd('data/kemajuan.json'));   // nilai terkini KPI (kosong sehingga data Kad Skor disahkan)
-const V = '20261206c';   // versi cache CSS/JS
+const V = '20261206d';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -58,7 +58,10 @@ const page = ({ fail, tajuk, desc, aktif, isi, js = [], gsap = true, atas = fals
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(tajuk)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="icon" href="assets/img/mpc-logo.png">
+<link rel="icon" href="assets/img/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/ikon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/ikon-180.png">
+<meta name="theme-color" content="#22252b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=${V}">
