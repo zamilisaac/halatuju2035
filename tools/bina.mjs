@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url);
 const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
-const V = '20261206a';   // versi cache CSS/JS
+const V = '20261206b';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,7 +22,7 @@ const TERAS = {
 };
 
 /* ---------------- susun atur kongsi ---------------- */
-const MENU = [['./', 'Utama', 'utama'], ['hala-tuju', 'Hala tuju', 'hala-tuju'], ['teras', 'Teras', 'teras'], ['negeri', 'Negeri', 'negeri'], ['pelaksanaan', 'Pelaksanaan', 'pelaksanaan'], ['laporan', 'Laporan', 'laporan'], ['media', 'Pusat media', 'media']];
+const MENU = [['./', 'Utama', 'utama'], ['hala-tuju', 'Hala tuju', 'hala-tuju'], ['teras', 'Teras', 'teras'], ['negeri', 'Negeri', 'negeri'], ['laporan', 'Laporan', 'laporan'], ['media', 'Pusat media', 'media']];
 const brand = `<a class="mark brand" href="./" aria-label="PRISMA 2035, laman utama"><img src="assets/img/mpc-logo-putih.png" width="1342" height="558" alt="Perbadanan Produktiviti Malaysia"><span class="bt"><b>PRISMA 2035</b><span>Pelan Hala Tuju Produktiviti Negara</span></span></a>`;
 const header = (aktif, atas) => `<a class="skip" href="#isi">Langkau ke kandungan</a>
 <header class="nav${atas ? '' : ' solid'}"><div class="in">
@@ -135,6 +135,7 @@ ${sec('kerangka', 'Kerangka hala tuju', `<div class="tree">
   </div>`, { sp: `${d.teras.length} teras dan ${nAgenda} agenda strategik. Klik teras untuk melihat agenda dan KPI.` })}
 ${sec('kaedah', 'Lima langkah pelaksanaan negeri', `<ol class="steps">${d.langkah.map((l, i) => `<li><span class="no">${i + 1}</span><h3>${esc(l.tajuk)}</h3><p class="q">${esc(l.soalan)}</p><p>${esc(l.hasil)}</p></li>`).join('')}</ol>`, { alt: true, sp: 'Setiap negeri melalui lima langkah yang sama, daripada kedudukan ekonomi hingga pemantauan hasil.' })}
 ${sec('penanda-aras', 'Pengajaran antarabangsa', `<div class="bench">${d.penandaAras.map(b => `<div><span class="no">${b.no}</span><h3>${esc(b.amalan)}</h3><p>${esc(b.negara)}<em class="${b.keutamaan === 'Quick win' ? 'qw' : ''}">${b.keutamaan === 'Quick win' ? 'Hasil segera' : 'Keutamaan tinggi'}</em></p></div>`).join('')}</div>`, { sp: 'Amalan negara lain yang dipadankan dengan konteks Malaysia.' })}
+<section class="sec-s alt"><div class="in"><div class="next"><a href="pelaksanaan"><small>Seterusnya</small><h3>Pelaksanaan dan tadbir urus &#8594;</h3></a><a href="teras"><small>Teroka</small><h3>Tiga teras dan 15 agenda &#8594;</h3></a></div></div></section>
 ` });
 
 /* ---------------- 3. Teras ---------------- */
@@ -181,8 +182,8 @@ ${sec('data', 'Data negeri', `<div class="ctl" role="group" aria-label="Tapis kl
 ` });
 
 /* ---------------- 5. Pelaksanaan ---------------- */
-page({ fail: 'pelaksanaan.html', tajuk: 'Pelaksanaan | PRISMA 2035', desc: 'Fasa pelaksanaan, tadbir urus tiga peringkat, kriteria pemilihan program dan pengurusan risiko.', aktif: 'pelaksanaan', isi: `
-${banner({ img: IMG.fiz, alt: 'Zon Perindustrian Bebas Bayan Lepas', crumbs: [[null, 'Pelaksanaan']], tajuk: 'Pelaksanaan dan tadbir urus', lead: 'Tiga fasa hingga 2035, dipandu oleh tadbir urus nasional, sektoral dan negeri.' })}
+page({ fail: 'pelaksanaan.html', tajuk: 'Pelaksanaan | PRISMA 2035', desc: 'Fasa pelaksanaan, tadbir urus tiga peringkat, kriteria pemilihan program dan pengurusan risiko.', aktif: 'hala-tuju', isi: `
+${banner({ img: IMG.fiz, alt: 'Zon Perindustrian Bebas Bayan Lepas', crumbs: [['hala-tuju', 'Hala tuju'], [null, 'Pelaksanaan']], tajuk: 'Pelaksanaan dan tadbir urus', lead: 'Tiga fasa hingga 2035, dipandu oleh tadbir urus nasional, sektoral dan negeri.' })}
 ${sec('fasa', 'Tiga fasa', `<div class="tl">
     <span class="prog" aria-hidden="true"></span>
     ${d.fasa.map((f, i) => `<div class="ph${i === 0 ? ' now' : ''}"><time>${esc(f.tempoh.replace('–', ' hingga '))}</time><h3>${esc(f.nama)}</h3><p>${esc(f.butiran)}.</p>${i === 0 ? '<span class="tag">Sedang berjalan</span>' : ''}</div>`).join('')}

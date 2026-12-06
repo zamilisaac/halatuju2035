@@ -5,11 +5,14 @@
   const sl = document.getElementById('slides'), slides = [...sl.children], cnt = document.getElementById('count'), pauseBtn = document.getElementById('pause');
   let i = 0, timer = null, paused = reduce;
   const go = (n) => { i = (n + slides.length) % slides.length; sl.scrollTo({ left: i * sl.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
-  sl.addEventListener('scroll', () => { const n = Math.round(sl.scrollLeft / sl.clientWidth); if (n !== i) { i = n; } cnt.textContent = (i + 1) + '/' + slides.length; animTitle(i); }, { passive: true });
+  sl.addEventListener('scroll', () => { const n = Math.round(sl.scrollLeft / sl.clientWidth); if (n !== i) { i = n; } cnt.textContent = (i + 1) + '/' + slides.length; bars(); animTitle(i); }, { passive: true });
   document.getElementById('prev').onclick = () => { go(i - 1); restart(); };
   document.getElementById('next').onclick = () => { go(i + 1); restart(); };
   sl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { go(i + 1); restart(); } if (e.key === 'ArrowLeft') { go(i - 1); restart(); } });
-  const restart = () => { clearInterval(timer); if (!paused) timer = setInterval(() => go(i + 1), 5000); };
+  const pgs = [...document.querySelectorAll('.pg')];
+  let shown = -1; const bars = (force) => { if (shown === i && !force) return; shown = i; pgs.forEach((b, n) => { b.classList.toggle('done', n < i); b.classList.remove('on'); b.setAttribute('aria-current', n === i ? 'true' : 'false'); }); void pgs[i].offsetWidth; pgs[i].classList.add('on'); };
+  pgs.forEach(b => b.onclick = () => { go(+b.dataset.sl); restart(); });
+  const restart = () => { clearInterval(timer); document.querySelector('.hero').classList.toggle('paused', paused); bars(true); if (!paused) timer = setInterval(() => go(i + 1), 5000); };
   pauseBtn.onclick = () => { paused = !paused; pauseBtn.innerHTML = paused ? '&#9654;' : '&#10073;&#10073;'; pauseBtn.setAttribute('aria-label', paused ? 'Main slaid' : 'Jeda slaid'); restart(); };
   if (reduce) { pauseBtn.innerHTML = '&#9654;'; pauseBtn.setAttribute('aria-label', 'Main slaid'); }
   restart();
