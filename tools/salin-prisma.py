@@ -19,6 +19,13 @@ for f in os.listdir(os.path.join(P, 'functions', 'api')):
     if f.endswith('.js'): shutil.copy(os.path.join(P, 'functions', 'api', f), FN)
 # 2. log masuk
 shutil.copy(os.path.join(H, 'tools', 'tampalan', 'auth-sesi.js'), os.path.join(RK, 'js', 'auth.js'))
+# 2b. penanda peranan dan Utama ikut peranan
+shutil.copy(os.path.join(H, 'tools', 'tampalan', 'peranan.js'), os.path.join(RK, 'js', 'peranan.js'))
+shutil.copy(os.path.join(H, 'tools', 'tampalan', 'peranan.css'), os.path.join(RK, 'css', 'peranan.css'))
+ix0 = os.path.join(RK, 'index.html'); s0 = open(ix0).read()
+s0 = re.sub(r'(<link rel="stylesheet" href="css/premium\.css[^"]*">)', r'\1\n  <link rel="stylesheet" href="css/peranan.css">', s0, 1)
+s0 = s0.replace('</body>', '  <script defer src="js/peranan.js"></script>\n</body>', 1)
+open(ix0, 'w').write(s0)
 # 3. pelayan
 st = os.path.join(FN, 'state.js'); s = open(st).read()
 a = "export async function verifyToken(request, env) {\n"

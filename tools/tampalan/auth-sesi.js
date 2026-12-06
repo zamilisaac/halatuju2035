@@ -95,7 +95,7 @@
     const roles = auth.mapRoles([PETA[p.peranan]]);
     const top = roles[0] || { role: 'Viewer' };
     try { sessionStorage.setItem('p2035-masuk', p.nama); } catch (e) { }
-    auth.identity = { id: 'hlt-' + p.id, name: p.nama, email: p.emel, role: top.role, sectorId: null, initiativeId: null, state: null, office: null, bahagian: top.bahagian || null, roles, tenantId: 'halatuju' };
+    auth.identity = { id: 'hlt-' + p.id, name: p.nama, email: p.emel, role: top.role, sectorId: null, initiativeId: null, state: null, office: null, bahagian: top.bahagian || null, roles, tenantId: 'halatuju', halatuju: p.peranan, kaedah: p.kaedah || 'demo' };
     return auth.identity;
   };
 })(window.PULSE);
