@@ -717,3 +717,50 @@ body { font-size: 18px; }
   .cetak-h img { height: 38px; width: auto; } .cetak-h b { display: block; font-size: 13pt; } .cetak-h span { font-size: 9pt; color: #555; }
   .banner { padding-top: 0; }
 }
+
+/* ===== C5: garis masa 2026-2035 boleh diseret ===== */
+.gm { margin-top: 36px; }
+.gm-ctl { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.gm-fasa { display: flex; gap: 8px; flex-wrap: wrap; }
+.gm-fasa button { display: grid; grid-template-columns: 12px auto; column-gap: 8px; align-items: center; text-align: left; font: inherit; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--t-line); background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.gm-fasa button small { grid-column: 2; font-weight: 400; font-size: 12.5px; color: var(--t-mute); }
+.gm-fasa button i { width: 10px; height: 10px; border-radius: 50%; grid-row: span 2; }
+.gm-fasa button[aria-pressed="true"] { border-color: var(--t-ink); background: var(--t-ink); color: #fff; } .gm-fasa button[aria-pressed="true"] small { color: #c9ccd1; }
+.gf0 { --fc: var(--t-red); } .gf1 { --fc: #2d3138; } .gf2 { --fc: #8a8f97; }
+.gm-fasa .gf0 { background: var(--t-red); } .gm-fasa .gf1 { background: #2d3138; } .gm-fasa .gf2 { background: #8a8f97; }
+.gm-fasa button[aria-pressed="true"] .gf1 { background: #fff; }
+.gm-btn { display: flex; gap: 8px; } .gm-btn button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--t-line); background: #fff; font-size: 22px; cursor: pointer; line-height: 1; } .gm-btn button:hover { border-color: var(--t-ink); }
+.gm-trek { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; padding: 4px 4px 14px; margin: 0 -4px; outline-offset: 4px; }
+.gm-trek::-webkit-scrollbar { display: none; }
+.gm-trek.seret { cursor: grabbing; scroll-snap-type: none; user-select: none; } .gm-trek.seret * { pointer-events: none; }
+.gm-trek ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 23%); gap: 14px; }
+.gm-y { scroll-snap-align: start; position: relative; background: #fff; border-radius: 10px; padding: 20px 20px 18px; border: 1px solid var(--t-line); border-top: 4px solid var(--fc); display: grid; align-content: start; gap: 8px; min-height: 270px; }
+.gm-y.kini { box-shadow: 0 0 0 2px var(--t-red), var(--t-shadow); }
+.gm-y.penting { background: linear-gradient(180deg, #fff, #fafbfb); }
+.gm-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.gm-h b { font-size: 40px; font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.gm-h em { font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--t-red); padding: 4px 9px; border-radius: 99px; }
+.gm-h em.p { background: var(--t-ink); }
+.gm-f { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fc); }
+.gm-n { margin: 0; font-size: 16px; line-height: 1.45; color: var(--t-ink); min-height: 3em; }
+.gm-s { display: grid; gap: 3px; margin-top: 4px; } .gm-s span { font-size: 12.5px; color: var(--t-mute); } .gm-s b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gm-s i { display: block; height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--fc) var(--p), #eceef1 var(--p)); margin-top: 4px; }
+.gm-g { margin: 2px 0 0; font-size: 13.5px; color: var(--t-ink-2); }
+.gm-bar { height: 3px; background: var(--t-line); border-radius: 3px; overflow: hidden; margin-top: 6px; } .gm-bar i { display: block; height: 100%; background: var(--t-red); transform-origin: left; transition: transform .15s; }
+@media (max-width: 760px) { .gm-trek ol { grid-auto-columns: 82%; } .gm-h b { font-size: 34px; } }
+
+/* ===== E2: tekstur grain halus pada bahagian gelap ===== */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.docs, .foot, .nav.solid, .banner.plain { background-image: var(--grain); background-size: 160px; background-blend-mode: soft-light; }
+.docs, .foot { background-color: var(--char); } .nav.solid { background-color: var(--char); }
+.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain); background-size: 160px; opacity: .14; mix-blend-mode: soft-light; }
+.media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--grain); background-size: 160px; opacity: .14; mix-blend-mode: soft-light; }
+.media::after { z-index: 1; } .media .in { z-index: 2; }
+
+/* ===== E3: garis merah dilukis bila tajuk kelihatan ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .gerak .sh::before, .gerak .media .lab::before, .gerak .cap .eb::before { transform: scaleX(0); transition: transform .9s cubic-bezier(.2, 0, 0, 1) .1s; }
+  .gerak .sh::before { transform-origin: center; } .gerak .media .lab::before, .gerak .cap .eb::before { transform-origin: left; }
+  .gerak .nampak.sh::before, .gerak .media .lab.nampak::before, .gerak .cap .eb.nampak::before { transform: scaleX(1); }
+  .gerak .eyebrow:not(.sh) { clip-path: inset(0 100% 0 0); transition: clip-path .8s cubic-bezier(.2, 0, 0, 1); } .gerak .eyebrow.nampak { clip-path: inset(0 0 0 0); }
+}

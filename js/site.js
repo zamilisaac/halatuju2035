@@ -13,6 +13,33 @@
   let nama = null; try { nama = sessionStorage.getItem('p2035-masuk'); } catch (e) { }
   if (nama) document.querySelectorAll('[data-akses-pautan]').forEach(a => { a.href = '/ruang-kerja/'; a.querySelector('span').textContent = 'Ruang kerja'; });
 
+  // E3: garis merah di atas tajuk dilukis bila tajuk kelihatan
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('gerak');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('nampak'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.sh, .media .lab, .cap .eb, .eyebrow').forEach(el => io.observe(el));
+  }
+
+  // C5: garis masa boleh diseret (tetikus), dileret (jari), anak panah dan butang fasa
+  document.querySelectorAll('[data-gm]').forEach(gm => {
+    const trek = gm.querySelector('.gm-trek'), item = [...trek.querySelectorAll('.gm-y')], bar = gm.querySelector('.gm-bar i');
+    const ke = y => { const li = item.find(x => +x.dataset.y === y); if (li) trek.scrollTo({ left: li.offsetLeft - trek.offsetLeft - 4, behavior: reduce ? 'auto' : 'smooth' }); };
+    const semasa = () => { const x = trek.scrollLeft + 10; return (item.find(li => li.offsetLeft - trek.offsetLeft + li.offsetWidth > x) || item[0]); };
+    const kemas = () => { const m = trek.scrollWidth - trek.clientWidth; bar.style.transform = `scaleX(${m > 0 ? Math.max(.08, trek.scrollLeft / m) : 1})`;
+      const y = +semasa().dataset.y; gm.querySelectorAll('[data-ke]').forEach(b => b.setAttribute('aria-pressed', String(y >= +b.dataset.ke && y < (+b.dataset.ke === 2026 ? 2028 : +b.dataset.ke === 2028 ? 2031 : 2036)))); };
+    trek.addEventListener('scroll', kemas, { passive: true }); kemas();
+    gm.querySelectorAll('[data-arah]').forEach(b => b.onclick = () => ke(Math.min(2035, Math.max(2026, +semasa().dataset.y + +b.dataset.arah))));
+    gm.querySelectorAll('[data-ke]').forEach(b => b.onclick = () => ke(+b.dataset.ke));
+    trek.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ke(Math.min(2035, Math.max(2026, +semasa().dataset.y + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+    // seret dengan tetikus (jari menggunakan leretan asli)
+    let x0 = 0, s0 = 0, seret = false, gerak = 0;
+    trek.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; seret = true; gerak = 0; x0 = e.clientX; s0 = trek.scrollLeft; trek.classList.add('seret'); trek.setPointerCapture(e.pointerId); });
+    trek.addEventListener('pointermove', e => { if (!seret) return; gerak = Math.abs(e.clientX - x0); trek.scrollLeft = s0 - (e.clientX - x0); });
+    const lepas = () => { if (!seret) return; seret = false; trek.classList.remove('seret'); ke(+semasa().dataset.y); };
+    trek.addEventListener('pointerup', lepas); trek.addEventListener('pointercancel', lepas);
+    trek.addEventListener('click', e => { if (gerak > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
+
   // tapis kluster dan susun lajur (halaman Negeri dan laporan interaktif)
   document.querySelectorAll('.ctl').forEach(ctl => {
     const box = ctl.parentElement;

@@ -6,7 +6,7 @@ const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
 const K = JSON.parse(rd('data/kemajuan.json'));   // nilai terkini KPI (kosong sehingga data Kad Skor disahkan)
-const V = '20261206h';   // versi cache CSS/JS
+const V = '20261206i';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -129,8 +129,33 @@ function carta({ penuh = false } = {}) {
   <ul class="legend"><li><i class="k-actual"></i>Sebenar</li><li><i class="k-target"></i>Sasaran</li><li><i class="k-bau"></i>Jika tiada perubahan (${rm(d.trajektori.bau.at(-1))})</li>${penuh ? `<li><i class="k-stress"></i>Senario tekanan (${rm(d.trajektori.stress.at(-1))})</li>` : ''}</ul>`;
 }
 
+/* ---------------- C5: garis masa 2026-2035 boleh diseret ---------------- */
+function garisMasa() {
+  const T = d.trajektori, pt = [[2025, LP2025], [2030, T.target[3]], [2035, SASARAN]];
+  const sasaran = y => { const k = y <= 2030 ? 0 : 1, [y0, v0] = pt[k], [y1, v1] = pt[k + 1]; return v0 + (v1 - v0) * (y - y0) / (y1 - y0); };
+  const fasa = y => y <= 2027 ? 0 : y <= 2030 ? 1 : 2;
+  const NOTA = { 2026: 'Pelan hala tuju, garis dasar dan KPI; agensi peneraju dilantik', 2027: 'Inisiatif berimpak segera; rintis sektor dan negeri', 2028: 'Peluasan ke semua negeri', 2029: 'Pengukuhan rantaian nilai', 2030: 'Penilaian impak; tamat RMK13', 2031: 'Institusionalisasi bermula', 2032: 'Pengukuhan institusi', 2033: 'Pembiayaan berterusan', 2034: 'Persediaan penilaian akhir', 2035: 'Penilaian akhir; sasaran setanding negara maju' };
+  const PENTING = { 2030: 'Pencapaian utama', 2035: 'Sasaran akhir' };
+  const tahun = Array.from({ length: 10 }, (_, k) => 2026 + k), max = SASARAN, min = LP2025 * 0.9;
+  return `<div class="gm" data-gm>
+    <div class="gm-ctl"><div class="gm-fasa">${d.fasa.map((f, k) => `<button type="button" data-ke="${[2026, 2028, 2031][k]}"><i class="gf${k}"></i>${esc(f.nama)}<small>${esc(f.tempoh.replace('–', ' hingga '))}</small></button>`).join('')}</div>
+      <div class="gm-btn"><button type="button" data-arah="-1" aria-label="Tahun sebelum">&#8249;</button><button type="button" data-arah="1" aria-label="Tahun seterusnya">&#8250;</button></div></div>
+    <div class="gm-trek" tabindex="0" role="region" aria-label="Garis masa 2026 hingga 2035. Seret, leret atau guna kekunci anak panah.">
+      <ol>${tahun.map(y => { const f = fasa(y), v = sasaran(y); return `<li class="gm-y gf${f}${y === 2026 ? ' kini' : ''}${PENTING[y] ? ' penting' : ''}" data-y="${y}">
+        <div class="gm-h"><b>${y}</b>${y === 2026 ? '<em>Kini</em>' : PENTING[y] ? `<em class="p">${PENTING[y]}</em>` : ''}</div>
+        <p class="gm-f">${esc(d.fasa[f].nama)}</p>
+        <p class="gm-n">${esc(NOTA[y])}</p>
+        <div class="gm-s"><span>Sasaran produktiviti</span><b>${y === 2030 || y === 2035 ? rm(v) : '≈ ' + rm(Math.round(v / 100) * 100)}</b><i style="--p:${((v - min) / (max - min) * 100).toFixed(1)}%"></i></div>
+        <p class="gm-g">Pertumbuhan diperlukan <b>${y <= 2030 ? '3.6%' : '4.0%'}</b> setahun</p>
+      </li>`; }).join('')}</ol>
+    </div>
+    <div class="gm-bar" aria-hidden="true"><i></i></div>
+    <p class="note">Sasaran tahunan dianggarkan secara linear antara titik sasaran 2030 (${rm(T.target[3])}) dan 2035 (${rm(SASARAN)}). Sumber: Laporan Interim JK Pemandu, 16 Okt 2026.</p>
+  </div>`;
+}
+
 /* ---------------- 1. Utama ---------------- */
-const utama = rd('src/utama.html').replace('{{CARTA}}', carta()).replace('{{BAWAH}}', String(d.negeri.filter(n => n.lp < d.purataNasional).length));
+const utama = rd('src/utama.html').replace('{{CARTA}}', carta()).replace('{{GARISMASA}}', garisMasa()).replace('{{BAWAH}}', String(d.negeri.filter(n => n.lp < d.purataNasional).length));
 page({ fail: 'index.html', tajuk: 'Hala Tuju Produktiviti Negara 2035 | Hala Tuju 2035', desc: 'Portal awam Pelan Hala Tuju Produktiviti Negara 2035: sasaran, teras, kemajuan negeri dan garis masa pelaksanaan.', aktif: 'utama', atas: true, isi: utama, js: ['peta', 'utama'] });
 
 /* ---------------- 2. Hala tuju ---------------- */
@@ -216,6 +241,7 @@ ${sec('fasa', 'Tiga fasa', `<div class="tl">
     <span class="prog" aria-hidden="true"></span>
     ${d.fasa.map((f, i) => `<div class="ph${i === 0 ? ' now' : ''}"><time>${esc(f.tempoh.replace('–', ' hingga '))}</time><h3>${esc(f.nama)}</h3><p>${esc(f.butiran)}.</p>${i === 0 ? '<span class="tag">Sedang berjalan</span>' : ''}</div>`).join('')}
   </div>`)}
+${sec('garis-masa', 'Tahun demi tahun', garisMasa(), { sp: 'Seret atau leret untuk melihat setiap tahun hingga 2035.' })}
 ${sec('tadbir-urus', 'Tadbir urus tiga peringkat', `<div class="gov">${d.tadbirUrus.map(g => `<div><h3>${esc(g.peringkat)}</h3><p class="f">${esc(g.fokus)}</p><dl><dt>Pihak</dt><dd>${esc(g.pihak)}</dd><dt>Tanggungjawab</dt><dd>${esc(g.tanggungjawab)}</dd></dl></div>`).join('')}</div>`, { alt: true })}
 ${sec('program', 'Bagaimana program dipilih', `<div class="crit">${d.program.kriteria.map(c => `<div><span class="w" style="--p:${c.wajaran}%"><i></i></span><b>${c.wajaran}%</b><h3>${esc(c.tajuk)}</h3><p>${esc(c.butiran)}</p></div>`).join('')}</div>
   <h3 class="sub">Lima sumber inisiatif</h3>

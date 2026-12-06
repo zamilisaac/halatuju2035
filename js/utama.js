@@ -43,7 +43,7 @@
       .from(svg.querySelectorAll('.gap'), { opacity: 0, x: 10, duration: 0.4 });
     document.querySelectorAll('.figs b').forEach((b) => { const n = +b.dataset.n, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.2, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v); }, scrollTrigger: { trigger: '.figband', start: 'top 80%', once: true } }); });
     reveal('.card', '.cards', { stagger: 0.12 });
-    if (bawah(document.querySelector('.tl'))) gsap.from('.tl .prog', { scaleX: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.tl', start: 'top 80%', once: true } });
+    const tl0 = document.querySelector('.tl'); if (tl0 && bawah(tl0)) gsap.from('.tl .prog', { scaleX: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.tl', start: 'top 80%', once: true } });
     reveal('.ph', '.tl', { stagger: 0.15 });
     reveal('.media .in > div > *, .nlist a', '.media', { stagger: 0.08 });
   };
