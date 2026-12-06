@@ -11,7 +11,7 @@ window.Akses = (() => {
 
   const mula = async () => {
     if (info) return info;
-    try { const r = await fetch('/api/status', { cache: 'no-store' }); const j = await r.json(); info = { mod: j.db ? 'pelayan' : 'demo', microsoft: !!(j.microsoft && MS.clientId && MS.tenantId) }; }
+    try { const r = await fetch('/api/status', { cache: 'no-store' }); const j = await r.json(); info = { mod: j.db ? 'pelayan' : 'demo', kodDemo: !!j.demo, microsoft: !!(j.microsoft && MS.clientId && MS.tenantId) }; }
     catch (e) { info = { mod: 'demo', microsoft: false }; }
     return info;
   };
@@ -26,7 +26,7 @@ window.Akses = (() => {
 
   /* ---------- mod demo (storan pelayar) ---------- */
   const KUNCI = 'prisma2035-demo-v1';
-  const AKAUN_DEMO = [['sekretariat', 'Sekretariat (contoh)', 'SEK', 'DEMO-SEKR-2035', 'SPPE'], ['pengarah', 'Pengarah (contoh)', 'PGR', 'DEMO-PGRH-2035', 'MMT'], ['tkp', 'Timbalan Ketua Pengarah (contoh)', 'TKP', 'DEMO-TKPX-2035', ''], ['kp', 'Ketua Pengarah (contoh)', 'KP', 'DEMO-KPXX-2035', '']];
+  const AKAUN_DEMO = [['sekretariat', 'Sekretariat (demo)', 'SEK', 'DEMO-SEKR-2035', ''], ['pengarah', 'Pengarah (demo)', 'PGR', 'DEMO-PGRH-2035', ''], ['tkp', 'Timbalan Ketua Pengarah (demo)', 'TKP', 'DEMO-TKPX-2035', ''], ['kp', 'Ketua Pengarah (demo)', 'KP', 'DEMO-KPXX-2035', '']];
   const muat = () => {
     let s; try { s = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { }
     if (!s) s = { pengguna: AKAUN_DEMO.map(([e, n, p, k, b], i) => ({ id: 'demo-' + i, emel: e + '@contoh.prisma.test', nama: n, peranan: p, bahagian: b, kod: k, status: 'aktif', dicipta: Date.now(), dijemputOleh: 'akaun demo' })), log: [], sesi: null };
@@ -54,6 +54,15 @@ window.Akses = (() => {
   const lalu = async (pelayan, demoFn) => (await mula()).mod === 'pelayan' ? pelayan() : demoFn();
   const A = {
     PERANAN, MS, mula,
+    // kod demo + pilih peranan (tanpa e-mel). Mod pelayar: kod contoh DEMO-2035-PRSM
+    async logMasukDemo(kod, peranan) {
+      const r = await lalu(() => api('auth/demo', { kod, peranan }), () => {
+        if (kemas(kod) !== 'DEMO2035PRSM') throw ralat('Kod demo tidak sah.', 401);
+        const s = muat(), p = s.pengguna.find(x => x.peranan === peranan && /@contoh\.prisma\.test$/.test(x.emel)); if (!p) throw ralat('Pilih peranan.');
+        p.logMasukAkhir = Date.now(); s.sesi = p.id; catat(s, p.emel, 'Log masuk (kod demo)'); simpan(s); return { pengguna: awam({ ...p, kaedah: 'demo' }) };
+      });
+      tanda(r.pengguna); return r.pengguna;
+    },
     async logMasukKod(emel, kod) { const r = await lalu(() => api('auth/kod', { emel, kod }), () => demo.kod(emel, kod)); tanda(r.pengguna); return r.pengguna; },
     async saya() { try { const r = await lalu(() => api('auth/saya'), () => demo.saya()); tanda(r.pengguna); return r.pengguna; } catch (e) { if (e.status === 401) { tanda(null); return null; } throw e; } },
     async keluar() { await lalu(() => api('auth/keluar', {}), () => demo.keluar()); tanda(null); try { localStorage.setItem('p2035-keluar', String(Date.now())); } catch (e) { } },

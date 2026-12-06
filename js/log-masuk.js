@@ -34,23 +34,34 @@
   });
 
   function ikat() {
-    const f = $('kod'), msg = $('msg');
-    $('kodakses').addEventListener('input', e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); e.target.value = v.match(/.{1,4}/g) ? v.match(/.{1,4}/g).join('-') : ''; });
+    const fmt = e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); e.target.value = (v.match(/.{1,4}/g) || []).join('-'); };
+    // kod demo + peranan
+    const fd = $('demof'), msg = $('msg');
+    $('koddemo').addEventListener('input', fmt);
+    fd.addEventListener('submit', async e => {
+      e.preventDefault();
+      const kod = fd.kod.value.trim(), per = (fd.querySelector('[name=peranan]:checked') || {}).value, b = fd.querySelector('[type=submit]');
+      msg.className = 'msg';
+      if (kod.replace(/-/g, '').length < 8) { msg.textContent = 'Masukkan kod demo.'; fd.kod.focus(); return; }
+      if (!per) { msg.textContent = 'Pilih peranan.'; return; }
+      b.disabled = true; b.textContent = 'Menyemak…'; msg.textContent = '';
+      try { await Akses.logMasukDemo(kod, per); location.replace('ruang-kerja'); }
+      catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = 'Masuk'; }
+    });
+    // kod jemputan peribadi (e-mel + kod)
+    const f = $('kod'), msg2 = $('msg2');
+    $('kodakses').addEventListener('input', fmt);
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const emel = f.emel.value.trim(), kod = f.kod.value.trim(), b = f.querySelector('[type=submit]');
-      msg.className = 'msg';
-      if (!emel || !f.emel.checkValidity()) { msg.textContent = 'Masukkan e-mel yang sah.'; f.emel.focus(); return; }
-      if (kod.replace(/-/g, '').length < 12) { msg.textContent = 'Kod akses mempunyai 12 aksara.'; f.kod.focus(); return; }
-      b.disabled = true; b.textContent = 'Menyemak…'; msg.textContent = '';
+      if (!emel || !f.emel.checkValidity()) { msg2.textContent = 'Masukkan e-mel yang sah.'; f.emel.focus(); return; }
+      if (kod.replace(/-/g, '').length < 12) { msg2.textContent = 'Kod akses mempunyai 12 aksara.'; f.kod.focus(); return; }
+      b.disabled = true; msg2.textContent = '';
       try { await Akses.logMasukKod(emel, kod); location.replace('ruang-kerja'); }
-      catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = 'Log masuk dengan kod'; }
+      catch (err) { msg2.textContent = err.message; b.disabled = false; }
     });
-    if (info.mod === 'demo') {
-      const dm = $('demo'); dm.hidden = false;
-      dm.innerHTML = `<p><b>Mod demo.</b> Pangkalan data belum disambung, jadi akaun di bawah hanya wujud dalam pelayar ini. Pilih satu untuk mencuba:</p><ul>${Akses.akaunDemo().map(a => `<li><button type="button" data-e="${esc(a.emel)}" data-k="${esc(a.kod)}"><b>${esc(a.nama)}</b><span>${esc(a.emel)} · ${esc(a.kod)}</span></button></li>`).join('')}</ul>`;
-      dm.addEventListener('click', e => { const x = e.target.closest('button[data-e]'); if (!x) return; f.emel.value = x.dataset.e; f.kod.value = x.dataset.k; f.querySelector('[type=submit]').focus(); });
-    }
+    if (info.mod === 'demo') { const dm = $('demo'); dm.hidden = false; dm.innerHTML = '<p><b>Mod pratonton.</b> Pangkalan data belum disambung. Gunakan kod <code>DEMO-2035-PRSM</code>; semua dalam pelayar ini sahaja.</p>'; }
+    else if (!info.kodDemo) { msg.textContent = 'Kod demo belum ditetapkan oleh pentadbir.'; }
   }
   ikat();
 })();

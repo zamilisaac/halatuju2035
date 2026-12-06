@@ -6,7 +6,7 @@ const rd = f => fs.readFileSync(new URL(f, root), 'utf8');
 const d = JSON.parse(rd('data/kerangka.json'));
 const L = JSON.parse(rd('data/laporan.json'));
 const K = JSON.parse(rd('data/kemajuan.json'));   // nilai terkini KPI (kosong sehingga data Kad Skor disahkan)
-const V = '20261206d';   // versi cache CSS/JS
+const V = '20261206e';   // versi cache CSS/JS
 const LP2025 = 104556, SASARAN = d.trajektori.target.at(-1);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -304,18 +304,30 @@ page({ fail: 'log-masuk.html', tajuk: 'Log masuk | PRISMA 2035', desc: 'Log masu
   <div class="auth-card" id="auth" aria-labelledby="auth-t">
     <img src="assets/img/mpc-logo.png" alt="Perbadanan Produktiviti Malaysia" class="auth-logo" width="1342" height="558">
     <h1 id="auth-t">Log masuk ke PRISMA 2035</h1>
-    <p>Sistem ini untuk pegawai yang diberi akses sahaja. Log masuk dengan akaun Microsoft organisasi anda, atau dengan kod akses daripada Sekretariat.</p>
-    <div class="auth-act"><button class="btn primary auth-ms" type="button" id="ms">${MS}Log masuk dengan Microsoft</button></div>
+    <p>Masukkan kod demo, kemudian pilih peranan yang ingin dicuba.</p>
+    <form id="demof" class="auth-form" novalidate>
+      <label for="koddemo">Kod demo</label>
+      <input id="koddemo" name="kod" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="XXXX-XXXX-XXXX" maxlength="16">
+      <fieldset class="roles"><legend>Masuk sebagai</legend>
+        <label><input type="radio" name="peranan" value="SEK" checked><span><b>Sekretariat</b><small>Urus pengguna, laporan dan kandungan</small></span></label>
+        <label><input type="radio" name="peranan" value="PGR"><span><b>Pengarah</b><small>Pantau dan semak bahagian</small></span></label>
+        <label><input type="radio" name="peranan" value="TKP"><span><b>Timbalan Ketua Pengarah</b><small>Semak sebelum ke KP</small></span></label>
+        <label><input type="radio" name="peranan" value="KP"><span><b>Ketua Pengarah</b><small>Paparan eksekutif dan kelulusan</small></span></label>
+      </fieldset>
+      <button class="btn primary wide" type="submit">Masuk</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
     <p class="or"><span>atau</span></p>
+    <div class="auth-act"><button class="btn ghost auth-ms" type="button" id="ms">${MS}Log masuk dengan Microsoft</button></div>
+    <details class="auth-help"><summary>Ada kod jemputan peribadi?</summary>
     <form id="kod" class="auth-form" novalidate>
       <label for="emel">E-mel rasmi</label>
       <input id="emel" name="emel" type="email" autocomplete="username" inputmode="email" required placeholder="nama@mpc.gov.my">
       <label for="kodakses">Kod akses</label>
       <input id="kodakses" name="kod" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" required placeholder="XXXX-XXXX-XXXX" maxlength="16">
-      <button class="btn primary wide" type="submit">Log masuk dengan kod</button>
-      <p class="msg" id="msg" role="alert"></p>
-    </form>
-    <details class="auth-help"><summary>Belum ada kod akses?</summary><p>Kod akses diberikan oleh Sekretariat semasa anda dijemput. Hubungi Sekretariat jika kod hilang; kod baharu akan menggantikan kod lama.</p></details>
+      <button class="btn ghost wide" type="submit">Log masuk dengan kod jemputan</button>
+      <p class="msg" id="msg2" role="alert"></p>
+    </form></details>
     <div class="demo" id="demo" hidden></div>
     <p class="auth-f">PRISMA 2035 · Pelan Hala Tuju Produktiviti Negara</p>
   </div>

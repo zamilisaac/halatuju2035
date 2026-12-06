@@ -93,7 +93,7 @@
       return `<h2>Log aktiviti</h2>${log.length ? `<ol class="logl">${log.map(l => `<li><time>${tarikh(l.masa)}</time><b>${esc(l.tindakan)}</b><span>${esc(l.pelaku)}${l.sasaran ? ' &#8594; ' + esc(l.sasaran) : ''}</span></li>`).join('')}</ol>` : '<p class="muted">Tiada aktiviti lagi.</p>'}`;
     },
     akaun() {
-      return `<h2>Akaun saya</h2><dl class="acc"><dt>Nama</dt><dd>${esc(saya.nama)}</dd><dt>E-mel</dt><dd>${esc(saya.emel)}</dd><dt>Peranan</dt><dd>${esc(P[saya.peranan])}</dd><dt>Bahagian</dt><dd>${esc(saya.bahagian || 'Tidak dinyatakan')}</dd><dt>Kaedah log masuk</dt><dd>${saya.kaedah === 'microsoft' ? 'Microsoft' : 'Kod akses'}</dd><dt>Dijemput oleh</dt><dd>${esc(saya.dijemputOleh || '-')}</dd></dl>
+      return `<h2>Akaun saya</h2><dl class="acc"><dt>Nama</dt><dd>${esc(saya.nama)}</dd><dt>E-mel</dt><dd>${esc(saya.emel)}</dd><dt>Peranan</dt><dd>${esc(P[saya.peranan])}</dd><dt>Bahagian</dt><dd>${esc(saya.bahagian || 'Tidak dinyatakan')}</dd><dt>Kaedah log masuk</dt><dd>${saya.kaedah === 'microsoft' ? 'Microsoft' : saya.kaedah === 'demo' ? 'Kod demo' : 'Kod jemputan'}</dd><dt>Dijemput oleh</dt><dd>${esc(saya.dijemputOleh || '-')}</dd></dl>
       <p class="muted">Sesi tamat selepas 8 jam. Jika kod akses anda bocor, minta Sekretariat menjana kod baharu; kod lama terus tidak sah.</p>`;
     }
   };

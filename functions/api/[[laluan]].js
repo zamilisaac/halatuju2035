@@ -1,6 +1,7 @@
 /* PRISMA 2035 · API log masuk dan pengguna (Cloudflare Pages Function + D1)
    ---------------------------------------------------------------------
    GET  /api/status                     → { db, microsoft }
+   POST /api/auth/demo       {kod,peranan} → log masuk dengan kod demo (DEMO_KOD) sebagai peranan dipilih
    POST /api/auth/kod        {emel,kod} → log masuk dengan kod akses
    POST /api/auth/microsoft  (Bearer)   → log masuk dengan token ID Microsoft
    GET  /api/auth/saya                  → pengguna semasa
@@ -30,12 +31,35 @@ export async function onRequest({ request, env, params }) {
     if (!/application\/json/.test(request.headers.get('Content-Type') || '') && laluan[1] !== 'keluar') return salah('Jenis kandungan mesti JSON', 415);
   }
   try {
-    if (laluan[0] === 'status') return json({ db: !!ikatan(env), microsoft: !!(env.AZURE_TENANT_ID && env.AZURE_CLIENT_ID) });
+    if (laluan[0] === 'status') return json({ demo: !!env.DEMO_KOD, db: !!ikatan(env), microsoft: !!(env.AZURE_TENANT_ID && env.AZURE_CLIENT_ID) });
     const D = await db(env); if (!D) return TIADA_DB();
     const body = kaedah === 'POST' ? await request.json().catch(() => ({})) : {};
 
     /* ----- log masuk ----- */
     if (laluan[0] === 'auth') {
+      if (laluan[1] === 'demo' && kaedah === 'POST') {
+        if (!env.DEMO_KOD) return salah('Kod demo belum ditetapkan di Cloudflare (DEMO_KOD).', 503);
+        const ip = request.headers.get('CF-Connecting-IP') || 'tiada', kini = Date.now();
+        await D.prepare('CREATE TABLE IF NOT EXISTS cubaan (ip TEXT NOT NULL, masa INTEGER NOT NULL)').run();
+        const n = (await D.prepare('SELECT COUNT(*) n FROM cubaan WHERE ip = ? AND masa > ?').bind(ip, kini - 15 * 60e3).first()).n;
+        if (n >= 10) return salah('Terlalu banyak cubaan. Cuba lagi selepas 15 minit.', 429);
+        const peranan = String(body.peranan || '');
+        if (!PERANAN[peranan]) return salah('Pilih peranan.');
+        if (!samaMasa(kemasKod(body.kod), kemasKod(env.DEMO_KOD))) {
+          await D.batch([D.prepare('INSERT INTO cubaan (ip, masa) VALUES (?, ?)').bind(ip, kini), D.prepare('DELETE FROM cubaan WHERE masa < ?').bind(kini - 3600e3)]);
+          return salah('Kod demo tidak sah.', 401);
+        }
+        // satu akaun demo bagi setiap peranan (dicipta sekali)
+        const emel = 'demo-' + peranan.toLowerCase() + '@demo.prisma2035';
+        let p = await D.prepare('SELECT * FROM pengguna WHERE emel = ?').bind(emel).first();
+        if (!p) {
+          await D.prepare(`INSERT INTO pengguna (id, emel, nama, peranan, bahagian, dijemput_oleh, dicipta) VALUES (?, ?, ?, ?, '', 'kod demo', ?)`).bind(crypto.randomUUID(), emel, PERANAN[peranan] + ' (demo)', peranan, kini).run();
+          p = await D.prepare('SELECT * FROM pengguna WHERE emel = ?').bind(emel).first();
+        }
+        if (p.status !== 'aktif') return salah('Akses demo bagi peranan ini telah dinyahaktifkan oleh Sekretariat.', 403);
+        if (p.peranan !== peranan) await D.prepare('UPDATE pengguna SET peranan = ? WHERE id = ?').bind(peranan, p.id).run();
+        return json({ pengguna: awam({ ...p, peranan, kaedah: 'demo' }) }, 200, { 'Set-Cookie': await bukaSesi(D, { ...p, peranan }, 'demo') });
+      }
       if (laluan[1] === 'kod' && kaedah === 'POST') {
         const emel = String(body.emel || '').trim().toLowerCase(), kod = kemasKod(body.kod);
         if (!emelSah(emel) || kod.length < 8) return salah('Masukkan e-mel dan kod akses yang lengkap.');
