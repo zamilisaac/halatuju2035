@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/mpc-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261206b">
+<link rel="stylesheet" href="css/site.css?v=20261206c">
 </head>
 <body>
 <a class="skip" href="#isi">Langkau ke kandungan</a>
@@ -27,7 +27,7 @@
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
 <main id="isi" tabindex="-1">
-<section class="banner"><img src="assets/img/kuala-lumpur-skyline-at-night.jpg" alt="Kuala Lumpur pada waktu malam">
+<section class="banner"><img src="assets/img/kuala-lumpur-skyline-at-night.webp" alt="Kuala Lumpur pada waktu malam">
   <div class="in">
     <p class="crumbs"><a href="./">Utama</a><span aria-hidden="true">/</span><span aria-current="page">Hala tuju</span></p>
     <h1>Hala tuju 2035</h1>
@@ -56,9 +56,10 @@
     <polyline class="bau" points="581,220 871,177 1160,145"/>
     <polyline class="target" points="581,220 871,131 1160,59"/>
     <polyline class="actual" points="60,335 349,260 581,220"/>
+    <g class="gap"><line x1="1172" x2="1172" y1="59" y2="145"/><line x1="1164" x2="1180" y1="59" y2="59"/><line x1="1164" x2="1180" y1="145" y2="145"/><text class="lbl-g" x="1150" y="132" text-anchor="end">jurang RM24,000</text></g>
     <circle class="dot" cx="581" cy="220" r="9"/><circle class="dot dot-t" cx="1160" cy="59" r="9"/>
     <text class="lbl" x="581" y="187" text-anchor="middle">RM104,556</text><text class="lbl-s" x="600" y="257">kini, 2025</text>
-    <text class="lbl-s" x="1130" y="23" text-anchor="end">sasaran 2035</text><text class="lbl" x="1130" y="47" text-anchor="end">RM149,300</text>
+    <text class="lbl-s t-sas" x="1130" y="23" text-anchor="end">sasaran 2035</text><text class="lbl t-sas" x="1130" y="47" text-anchor="end">RM149,300</text>
   </svg>
   <ul class="legend"><li><i class="k-actual"></i>Sebenar</li><li><i class="k-target"></i>Sasaran</li><li><i class="k-bau"></i>Jika tiada perubahan (RM125,300)</li><li><i class="k-stress"></i>Senario tekanan (RM113,300)</li></ul></div>
   </div>
@@ -67,10 +68,12 @@
 <section class="sec" id="kerangka"><div class="in">
   <h2 class="sh">Kerangka hala tuju</h2>
   <p class="sp">3 teras dan 15 agenda strategik. Klik teras untuk melihat agenda dan KPI.</p>
-  <div class="tree">
+  <div class="tree" id="pokok">
     <div class="t-asp"><small>1 aspirasi</small>Malaysia mencapai tahap produktiviti setanding negara maju terpilih</div>
+    <span class="ln ln1" aria-hidden="true"></span>
     <div class="t-mat"><div><small>Matlamat 1</small>Meningkatkan produktiviti dan daya saing negara bagi memacu pertumbuhan ekonomi mampan dan kesejahteraan rakyat</div><div><small>Matlamat 2</small>Meningkatkan produktiviti negeri bagi mengurangkan jurang produktiviti antara negeri</div></div>
-    <div class="t-ter"><a href="teras-1"><small>Teras 1 · 5 agenda</small><b>Keupayaan produktif firma dan tenaga kerja</b><ol><li><span>1.1</span>Pemantapan pengurusan dan kecekapan operasi firma</li><li><span>1.2</span>Percepatan penerimagunaan digital, AI, automasi dan inovasi</li><li><span>1.3</span>Pengukuhan bakat masa hadapan, reka bentuk kerja dan upah berasaskan produktiviti</li><li><span>1.4</span>Pengukuhan produktiviti hijau dan daya tahan firma</li><li><span>1.5</span>Peralihan tenaga kerja kepada aktiviti bernilai tambah tinggi</li></ol></a><a href="teras-2"><small>Teras 2 · 5 agenda</small><b>Peluang pasaran dan pengembangan firma</b><ol><li><span>2.1</span>Penskalaan firma produktif dan peluasan akses pasaran</li><li><span>2.2</span>Pengukuhan pembangunan pembekal dan limpahan produktiviti rantaian nilai</li><li><span>2.3</span>Pengukuhan penghiliran dan pengekalan nilai domestik</li><li><span>2.4</span>Pengukuhan penyebaran teknologi dan amalan produktif kepada PMKS</li><li><span>2.5</span>Pemerkasaan pengkomersialan penyelidikan dan pemindahan teknologi</li></ol></a><a href="teras-3"><small>Teras 3 · 5 agenda</small><b>Persaingan sihat dan institusi berkesan</b><ol><li><span>3.1</span>Reformasi kawal selia, pengukuhan persaingan dan pemudahcaraan perniagaan</li><li><span>3.2</span>Pemudahcaraan pembiayaan dan pelaburan produktif</li><li><span>3.3</span>Pengukuhan infrastruktur dan keterhubungan ekonomi</li><li><span>3.4</span>Pemerkasaan kerajaan digital dan produktiviti perkhidmatan awam</li><li><span>3.5</span>Pemantapan integriti, ketelusan dan kebolehramalan dasar</li></ol></a></div>
+    <span class="ln ln2" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="t-ter"><a class="tilt" href="teras-1"><small>Teras 1 · 5 agenda</small><b>Keupayaan produktif firma dan tenaga kerja</b><ol><li><span>1.1</span>Pemantapan pengurusan dan kecekapan operasi firma</li><li><span>1.2</span>Percepatan penerimagunaan digital, AI, automasi dan inovasi</li><li><span>1.3</span>Pengukuhan bakat masa hadapan, reka bentuk kerja dan upah berasaskan produktiviti</li><li><span>1.4</span>Pengukuhan produktiviti hijau dan daya tahan firma</li><li><span>1.5</span>Peralihan tenaga kerja kepada aktiviti bernilai tambah tinggi</li></ol></a><a class="tilt" href="teras-2"><small>Teras 2 · 5 agenda</small><b>Peluang pasaran dan pengembangan firma</b><ol><li><span>2.1</span>Penskalaan firma produktif dan peluasan akses pasaran</li><li><span>2.2</span>Pengukuhan pembangunan pembekal dan limpahan produktiviti rantaian nilai</li><li><span>2.3</span>Pengukuhan penghiliran dan pengekalan nilai domestik</li><li><span>2.4</span>Pengukuhan penyebaran teknologi dan amalan produktif kepada PMKS</li><li><span>2.5</span>Pemerkasaan pengkomersialan penyelidikan dan pemindahan teknologi</li></ol></a><a class="tilt" href="teras-3"><small>Teras 3 · 5 agenda</small><b>Persaingan sihat dan institusi berkesan</b><ol><li><span>3.1</span>Reformasi kawal selia, pengukuhan persaingan dan pemudahcaraan perniagaan</li><li><span>3.2</span>Pemudahcaraan pembiayaan dan pelaburan produktif</li><li><span>3.3</span>Pengukuhan infrastruktur dan keterhubungan ekonomi</li><li><span>3.4</span>Pemerkasaan kerajaan digital dan produktiviti perkhidmatan awam</li><li><span>3.5</span>Pemantapan integriti, ketelusan dan kebolehramalan dasar</li></ol></a></div>
   </div>
 </div></section>
 <section class="sec alt" id="kaedah"><div class="in">
@@ -80,8 +83,9 @@
 </div></section>
 <section class="sec" id="penanda-aras"><div class="in">
   <h2 class="sh">Pengajaran antarabangsa</h2>
-  <p class="sp">Amalan negara lain yang dipadankan dengan konteks Malaysia.</p>
-  <div class="bench"><div><span class="no">01</span><h3>Sektor fokus mengikut kekuatan negeri</h3><p>UK<em class="">Keutamaan tinggi</em></p></div><div><span class="no">02</span><h3>Kluster industri dengan firma peneraju</h3><p>Korea<em class="">Keutamaan tinggi</em></p></div><div><span class="no">03</span><h3>Sokongan firma berasaskan pertumbuhan</h3><p>Singapura<em class="">Keutamaan tinggi</em></p></div><div><span class="no">04</span><h3>Pekerja asing &amp; automasi berfasa</h3><p>Singapura<em class="">Keutamaan tinggi</em></p></div><div><span class="no">05</span><h3>Latihan semula pertengahan kerjaya</h3><p>Singapura<em class="">Keutamaan tinggi</em></p></div><div><span class="no">06</span><h3>Khidmat nasihat digital PMKS</h3><p>Jerman<em class="qw">Hasil segera</em></p></div><div><span class="no">07</span><h3>Data produktiviti negeri &amp; sektor</h3><p>UK<em class="qw">Hasil segera</em></p></div><div><span class="no">08</span><h3>Peta kemahiran khusus sektor</h3><p>Singapura<em class="qw">Hasil segera</em></p></div></div>
+  <p class="sp">Lapan amalan daripada empat negara, dipadankan dengan konteks Malaysia. Tapis mengikut keutamaan.</p>
+  <div class="ctl" role="group" aria-label="Tapis keutamaan"><button type="button" aria-pressed="true" data-p="">Semua</button><button type="button" aria-pressed="false" data-p="Tinggi">Keutamaan tinggi</button><button type="button" aria-pressed="false" data-p="Quick win">Hasil segera</button></div>
+  <div class="bm" id="bm"><div class="bm-c"><div class="bm-h"><b>UK</b><span class="bm-n">2</span></div><ul><li data-p="Tinggi"><span class="no">01</span>Sektor fokus mengikut kekuatan negeri<em class="">Keutamaan tinggi</em></li><li data-p="Quick win"><span class="no">07</span>Data produktiviti negeri &amp; sektor<em class="qw">Hasil segera</em></li></ul></div><div class="bm-c"><div class="bm-h"><b>Korea</b><span class="bm-n">1</span></div><ul><li data-p="Tinggi"><span class="no">02</span>Kluster industri dengan firma peneraju<em class="">Keutamaan tinggi</em></li></ul></div><div class="bm-c"><div class="bm-h"><b>Singapura</b><span class="bm-n">4</span></div><ul><li data-p="Tinggi"><span class="no">03</span>Sokongan firma berasaskan pertumbuhan<em class="">Keutamaan tinggi</em></li><li data-p="Tinggi"><span class="no">04</span>Pekerja asing &amp; automasi berfasa<em class="">Keutamaan tinggi</em></li><li data-p="Tinggi"><span class="no">05</span>Latihan semula pertengahan kerjaya<em class="">Keutamaan tinggi</em></li><li data-p="Quick win"><span class="no">08</span>Peta kemahiran khusus sektor<em class="qw">Hasil segera</em></li></ul></div><div class="bm-c"><div class="bm-h"><b>Jerman</b><span class="bm-n">1</span></div><ul><li data-p="Quick win"><span class="no">06</span>Khidmat nasihat digital PMKS<em class="qw">Hasil segera</em></li></ul></div></div>
 </div></section>
 <section class="sec-s alt"><div class="in"><div class="next"><a href="pelaksanaan"><small>Seterusnya</small><h3>Pelaksanaan dan tadbir urus &#8594;</h3></a><a href="teras"><small>Teroka</small><h3>Tiga teras dan 15 agenda &#8594;</h3></a></div></div></section>
 </main>
@@ -96,13 +100,13 @@
   </div>
   <ul><li><a href="hala-tuju">Gambaran keseluruhan</a></li><li><a href="hala-tuju#sasaran">Sasaran strategik</a></li><li><a href="pelaksanaan">Pelan pelaksanaan</a></li><li><a href="pelaksanaan#tadbir-urus">Tadbir urus</a></li></ul>
   <ul><li><a href="teras-1">Teras 1</a></li><li><a href="teras-2">Teras 2</a></li><li><a href="teras-3">Teras 3</a></li><li><a href="negeri">Negeri</a></li></ul>
-  <ul><li><a href="media">Berita dan artikel</a></li><li><a href="laporan">Laporan dan penerbitan</a></li><li><a href="log-masuk">Ruang kerja pegawai</a></li></ul>
-  <p class="legal">Sumber data: DOSM; Laporan Interim JK Pemandu, 16 Okt 2026; pangkalan data PRISMA. Gambar (Wikimedia Commons): <a href="https://commons.wikimedia.org/w/index.php?curid=202179810">Chareinity</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=49345233">CEphoto, Uwe Aranas</a> CC BY-SA 3.0; <a href="https://commons.wikimedia.org/w/index.php?curid=82713328">Lah sadzik</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=139434617">HundenvonPenang</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=162897198">HundenvonPenang</a> CC BY-SA 4.0. © 2026 Perbadanan Produktiviti Malaysia.</p>
+  <ul><li><a href="media">Berita dan artikel</a></li><li><a href="laporan">Laporan dan penerbitan</a></li><li><a href="hubungi">Hubungi kami</a></li><li><a href="privasi">Dasar privasi</a></li><li><a href="log-masuk">Ruang kerja pegawai</a></li></ul>
+  <p class="legal">Sumber data: DOSM; Laporan Interim JK Pemandu, 16 Okt 2026; pangkalan data PRISMA. Gambar pasar, orang ramai dan George Town dibekalkan oleh pemilik laman. Gambar lain (Wikimedia Commons): <a href="https://commons.wikimedia.org/w/index.php?curid=202179810">Chareinity</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=82713328">Lah sadzik</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=139434617">HundenvonPenang</a> CC BY-SA 4.0. © 2026 Perbadanan Produktiviti Malaysia.</p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="js/akses.js?v=20261206b" defer></script>
-<script src="js/site.js?v=20261206b" defer></script>
+<script src="js/akses.js?v=20261206c" defer></script>
+<script src="js/site.js?v=20261206c" defer></script>
 
 </body>
 </html>

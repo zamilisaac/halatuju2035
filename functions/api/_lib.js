@@ -14,8 +14,10 @@ export const json = (body, status = 200, extra = {}) => new Response(JSON.string
 
 /* ---------- jadual (dicipta automatik) ---------- */
 let sedia = false;
+// nama binding D1: DB, atau db-halatuju2035 (seperti ditetapkan di Cloudflare)
+export const ikatan = env => env.DB || env['db-halatuju2035'] || null;
 export async function db(env) {
-  if (!env.DB) return null;
+  const B = ikatan(env); if (!B) return null; env = { DB: B };
   if (!sedia) {
     await env.DB.batch([
       env.DB.prepare(`CREATE TABLE IF NOT EXISTS pengguna (id TEXT PRIMARY KEY, emel TEXT UNIQUE NOT NULL, nama TEXT NOT NULL, peranan TEXT NOT NULL,

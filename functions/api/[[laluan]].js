@@ -16,7 +16,7 @@
    SEKRETARIAT_AWAL_KOD dalam Cloudflare (berkuat kuasa hanya jika belum
    ada Sekretariat aktif). Microsoft: AZURE_TENANT_ID dan AZURE_CLIENT_ID.
    --------------------------------------------------------------------- */
-import { PERANAN, json, db, catat, janaKod, kemasKod, hashKod, samaMasa, emelSah, bukaSesi, tutupKuki, penggunaSesi, awam, semakKunci, gagal, sahkanTokenMicrosoft, perananToken } from './_lib.js';
+import { PERANAN, json, db, catat, janaKod, kemasKod, hashKod, samaMasa, emelSah, bukaSesi, tutupKuki, penggunaSesi, awam, semakKunci, gagal, sahkanTokenMicrosoft, perananToken, ikatan } from './_lib.js';
 
 const salah = (msg, s = 400) => json({ ralat: msg }, s);
 const TIADA_DB = () => json({ ralat: 'Pangkalan data belum disambung', mod: 'demo' }, 503);
@@ -30,7 +30,7 @@ export async function onRequest({ request, env, params }) {
     if (!/application\/json/.test(request.headers.get('Content-Type') || '') && laluan[1] !== 'keluar') return salah('Jenis kandungan mesti JSON', 415);
   }
   try {
-    if (laluan[0] === 'status') return json({ db: !!env.DB, microsoft: !!(env.AZURE_TENANT_ID && env.AZURE_CLIENT_ID) });
+    if (laluan[0] === 'status') return json({ db: !!ikatan(env), microsoft: !!(env.AZURE_TENANT_ID && env.AZURE_CLIENT_ID) });
     const D = await db(env); if (!D) return TIADA_DB();
     const body = kaedah === 'POST' ? await request.json().catch(() => ({})) : {};
 

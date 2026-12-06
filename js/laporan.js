@@ -11,5 +11,9 @@
   const apply = () => { doc.style.setProperty('--fs', fs); try { localStorage.setItem('p2035-fs', fs); } catch (e) { } };
   apply();
   document.querySelector('.fs').addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (!b) return; fs = Math.max(-1, Math.min(3, fs + +b.dataset.fs)); apply(); });
+  // B1: scrollytelling — rajah melekat berubah ikut langkah yang dibaca
+  const fig = document.querySelector('.scrolly .sticky');
+  if (fig) { const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fig.dataset.step = e.target.dataset.s; document.querySelectorAll('.steps-r .st').forEach(x => x.classList.toggle('on', x === e.target)); } }), { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('.steps-r .st').forEach(x => so.observe(x)); }
   document.getElementById('cetak').addEventListener('click', () => print());
 }
