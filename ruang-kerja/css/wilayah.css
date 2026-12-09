@@ -3,6 +3,7 @@
 #view .wl-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 #view .wl-h h2 { margin: 2px 0 4px; }
 #view .wl-h p { margin: 0; max-width: 64ch; }
+#view .wl-chip.lama { color: #92400e; background: #fff7e6; }
 #view .wl-st { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 7px 12px; border-radius: 999px; background: #f4f5f7; white-space: nowrap; }
 #view .wl-st em { font-style: normal; color: #b45309; font-weight: 600; }
 .wl-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.18); flex: none; display: inline-block; }

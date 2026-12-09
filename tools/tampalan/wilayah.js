@@ -23,9 +23,9 @@
   const panel = (w, code) => {
     const xs = w.items.filter(x => x.negeri === code);
     const lama = segar(w.diterima) > 36;
-    const head = `<div class="wl-h"><div><span class="eyebrow">Sistem ${esc(w.wilayah)} · disegerakkan</span><h2>Inisiatif negeri ${esc(sName(code))}</h2>
+    const head = `<div class="wl-h"><div><span class="eyebrow">Sistem ${esc(w.wilayah)} · dihantar automatik</span><h2>Inisiatif negeri ${esc(sName(code))}</h2>
         <p class="small muted">Diurus dan dilapor oleh pejabat MPC ${esc(w.wilayah)} dalam sistem pemantauan wilayah. Paparan baca sahaja: kemas kini dibuat dalam sistem ${esc(w.wilayah)}.</p></div>
-      <div class="wl-st"><span class="wl-dot ${lama ? 'lama' : ''}" aria-hidden="true"></span><span>Diterima <b>${masa(w.diterima)}</b>${lama ? ' · <em>lebih 36 jam</em>' : ''}</span>${w.demo ? '<span class="wl-demo" title="Sistem wilayah dalam mod demo: data rekaan">DEMO</span>' : ''}</div></div>`;
+      <div class="wl-st"><span class="wl-dot ${lama ? 'lama' : ''}" aria-hidden="true"></span><span>Dihantar oleh sistem ${esc(w.wilayah)} <b>${masa(w.diterima)}</b>${lama ? ' · <em>tiada kemas kini lebih 36 jam</em>' : ' · automatik'}</span>${w.demo ? '<span class="wl-demo" title="Sistem wilayah dalam mod demo: data rekaan">DEMO</span>' : ''}</div></div>`;
     if (!xs.length) return `<section class="card wl" id="wl-panel">${head}<p class="small muted">Tiada inisiatif negeri ${esc(sName(code))} dalam ringkasan terkini.</p></section>`;
     const sum = k => xs.reduce((a, x) => a + (k(x) || 0), 0), pc = xs.filter(x => x.peratus != null);
     const tiles = [['Inisiatif', xs.length, 'inisiatif negeri'], ['Di landasan', xs.filter(x => x.ton === 'ok').length + '/' + xs.length, 'ikut jadual sasaran'],
@@ -52,7 +52,7 @@
     // lencana pada kad pejabat
     v.querySelectorAll('.ng-p').forEach(card => { const ns = [...card.querySelectorAll('.ng-n')].map(a => (a.getAttribute('href') || '').split('--')[1]);
       const w = ws.find(x => x.negeri.some(n => ns.includes(n))); const ph = card.querySelector('.ng-ph');
-      if (w && ph && !card.querySelector('.wl-chip')) ph.insertAdjacentHTML('afterend', `<span class="wl-chip" title="Ringkasan diterima ${masa(w.diterima)}"><span class="wl-dot ${segar(w.diterima) > 36 ? 'lama' : ''}"></span>Sistem ${esc(w.wilayah)} bersambung</span>`); });
+      if (w && ph && !card.querySelector('.wl-chip')) ph.insertAdjacentHTML('afterend', `<span class="wl-chip ${segar(w.diterima) > 36 ? 'lama' : ''}" title="Dihantar automatik oleh sistem ${esc(w.wilayah)}"><span class="wl-dot ${segar(w.diterima) > 36 ? 'lama' : ''}"></span>Sistem ${esc(w.wilayah)} · dihantar ${masa(w.diterima)}</span>`); });
     const old = v.querySelector('#wl-panel'); if (old) old.remove();
     const w = code && ws.find(x => x.negeri.includes(code)); if (!w) return;
     const sel = v.querySelector('#ng-sel'); if (sel) sel.insertAdjacentHTML('afterend', panel(w, code));
