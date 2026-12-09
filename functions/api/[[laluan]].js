@@ -12,11 +12,14 @@
    POST /api/pengguna/:id/status {status: aktif|nyahaktif}
    POST /api/pengguna/:id/peranan {peranan}
    GET  /api/log                        → 100 aktiviti terkini (Sekretariat)
+   POST /api/wilayah/terima             → ringkasan daripada sistem wilayah (HMAC, lihat _wilayah.js)
+   GET  /api/wilayah                    → ringkasan wilayah terkini (log masuk)
 
    Sekretariat pertama: tetapkan SEKRETARIAT_AWAL_EMEL dan rahsia
    SEKRETARIAT_AWAL_KOD dalam Cloudflare (berkuat kuasa hanya jika belum
    ada Sekretariat aktif). Microsoft: AZURE_TENANT_ID dan AZURE_CLIENT_ID.
    --------------------------------------------------------------------- */
+import { terima as terimaWilayah, senarai as senaraiWilayah } from './_wilayah.js';
 import { PERANAN, json, db, catat, janaKod, kemasKod, hashKod, samaMasa, emelSah, bukaSesi, tutupKuki, penggunaSesi, awam, semakKunci, gagal, sahkanTokenMicrosoft, perananToken, ikatan } from './_lib.js';
 
 const salah = (msg, s = 400) => json({ ralat: msg }, s);
@@ -33,6 +36,7 @@ export async function onRequest({ request, env, params }) {
   try {
     if (laluan[0] === 'status') return json({ demo: !!env.DEMO_KOD, db: !!ikatan(env), microsoft: !!(env.AZURE_TENANT_ID && env.AZURE_CLIENT_ID) });
     const D = await db(env); if (!D) return TIADA_DB();
+    if (laluan[0] === 'wilayah' && laluan[1] === 'terima' && kaedah === 'POST') return terimaWilayah(request, env, D);
     const body = kaedah === 'POST' ? await request.json().catch(() => ({})) : {};
 
     /* ----- log masuk ----- */
@@ -106,6 +110,7 @@ export async function onRequest({ request, env, params }) {
     /* ----- pengurusan pengguna: Sekretariat sahaja ----- */
     const saya = await penggunaSesi(D, request);
     if (!saya) return salah('Belum log masuk', 401);
+    if (laluan[0] === 'wilayah' && !laluan[1] && kaedah === 'GET') return senaraiWilayah(D);
     if (saya.peranan !== 'SEK') return salah('Hanya Sekretariat boleh mengurus pengguna.', 403);
 
     if (laluan[0] === 'log' && kaedah === 'GET') {
